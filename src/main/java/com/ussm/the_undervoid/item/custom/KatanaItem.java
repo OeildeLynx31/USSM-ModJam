@@ -60,6 +60,7 @@ public class KatanaItem extends SwordItem {
         player.getCooldowns().addCooldown(this, dash.getCooldown());
 
         if (player instanceof ServerPlayer serverPlayer) {
+            serverPlayer.setData(ModAttachments.KATANA_DASH_ANIMATION_START, level.getGameTime());
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1f, 1.2f);
             stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
             if (dual) {

@@ -26,7 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class KatanaDash {
-    private static final int DASH_TICKS = 4;
+    public static final int DASH_TICKS = 4;
     // ca part vite et ca freine a la fin
     private static final float[] PROGRESS = {0f, 0.3f, 0.6f, 0.85f, 1f};
 

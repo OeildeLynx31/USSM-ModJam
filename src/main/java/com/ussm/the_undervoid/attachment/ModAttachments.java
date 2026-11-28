@@ -50,6 +50,10 @@ public class ModAttachments {
             () -> AttachmentType.<KatanaDash>builder(() -> null).build()
     );
 
+    public static final Supplier<AttachmentType<Long>> KATANA_DASH_ANIMATION_START =
+            ATTACHMENT_TYPES.register("katana_dash_animation_start",
+                    () -> AttachmentType.builder(() -> Long.MIN_VALUE).sync(ByteBufCodecs.VAR_LONG).build());
+
     public static final Supplier<AttachmentType<Long>> KATANA_PARRY = ATTACHMENT_TYPES.register(
             "katana_parry",
             () -> AttachmentType.builder(() -> 0L).build()
