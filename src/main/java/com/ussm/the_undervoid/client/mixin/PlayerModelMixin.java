@@ -53,12 +53,8 @@ abstract class PlayerModelMixin {
         Long started = player.getExistingDataOrNull(ModAttachments.KATANA_DASH_ANIMATION_START);
         if (started == null || started == Long.MIN_VALUE) return;
 
-        float elapsed = player.level().getGameTime() - started + (ageInTicks - player.tickCount);
-        float strikeFrame = 0.875F;
-        float recovery = Math.max(0f, elapsed - KatanaDash.DASH_TICKS) / 20f;
-        if (elapsed < 0 || recovery >= KatanaDashAnimation.DASH.lengthInSeconds() - strikeFrame) return;
-
-        float clipTime = Mth.clamp(elapsed / KatanaDash.DASH_TICKS, 0f, 1f) * strikeFrame + recovery;
+        float clipTime = (player.level().getGameTime() - started + (ageInTicks - player.tickCount)) / 20f;
+        if (clipTime < 0f || clipTime >= KatanaDashAnimation.DASH.lengthInSeconds()) return;
         PlayerModel<?> model = (PlayerModel<?>) (Object) this;
 
         if (undervoid$dashRig == null) {

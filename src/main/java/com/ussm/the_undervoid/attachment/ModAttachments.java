@@ -3,6 +3,7 @@ package com.ussm.the_undervoid.attachment;
 import com.mojang.serialization.Codec;
 import com.ussm.the_undervoid.UnderVoidMod;
 import com.ussm.the_undervoid.item.custom.KatanaDash;
+import com.ussm.the_undervoid.item.custom.KatanaItem;
 import com.ussm.the_undervoid.sanity.Sanity;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.bus.api.IEventBus;
@@ -54,10 +55,15 @@ public class ModAttachments {
             ATTACHMENT_TYPES.register("katana_dash_animation_start",
                     () -> AttachmentType.builder(() -> Long.MIN_VALUE).sync(ByteBufCodecs.VAR_LONG).build());
 
+    public static final Supplier<AttachmentType<KatanaItem.Windup>> KATANA_WINDUP =
+            ATTACHMENT_TYPES.register("katana_windup",
+                    () -> AttachmentType.<KatanaItem.Windup>builder(() -> null).build());
+
     public static final Supplier<AttachmentType<Long>> KATANA_PARRY = ATTACHMENT_TYPES.register(
             "katana_parry",
             () -> AttachmentType.builder(() -> 0L).build()
     );
+
 
     public static final Supplier<AttachmentType<Long>> KATANA_UP_DASH = ATTACHMENT_TYPES.register(
             "katana_up_dash",
