@@ -57,7 +57,7 @@ public class KatanaItem extends SwordItem {
         player.setData(ModAttachments.KATANA_WINDUP, windup);
         player.setData(ModAttachments.KATANA_DASH_ANIMATION_START, started);
         windup.freeze(player);
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        return InteractionResultHolder.consume(stack);
     }
 
     public static void tickWindup(Player player) {
@@ -75,7 +75,6 @@ public class KatanaItem extends SwordItem {
             windup.freeze(player);
             return;
         }
-
         player.removeData(ModAttachments.KATANA_WINDUP);
         launchDash(player);
     }
@@ -110,7 +109,6 @@ public class KatanaItem extends SwordItem {
     public record Windup(Level level, Vec3 position, long launchAt, int slot) {
         public void freeze(Player player) {
             if (player.level() != level || player.isPassenger() || !player.isAlive()) return;
-
             player.setDeltaMovement(Vec3.ZERO);
             if (!player.position().equals(position)) {
                 player.setPos(position.x, position.y, position.z);
