@@ -98,6 +98,8 @@ public class ModClientEvents {
         event.registerSpriteSet(ModParticles.MIASMA.get(), MiasmaParticle.Provider::new);
         event.registerSpriteSet(ModParticles.FALLING_VOID_LEAF.get(), FallingVoidLeafParticle.Provider::new);
         event.registerSpriteSet(ModParticles.BLACK_SMOKE.get(), BlackSmokeParticleProvider::new);
+        event.registerSpriteSet(ModParticles.BLACK_SIGNAL_SMOKE.get(), sprites -> new BlackSmokeParticleProvider(sprites, true));
+
     }
 
     @SubscribeEvent

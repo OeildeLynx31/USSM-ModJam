@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "the_undervoid:block/ash_heart"
+    },
+    "facing=west": {
+      "model": "the_undervoid:block/ash_heart",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "the_undervoid:block/ash_heart",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "the_undervoid:block/ash_heart",
+      "y": 270
+    }
+  }
+}
