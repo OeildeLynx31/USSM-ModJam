@@ -8,7 +8,7 @@ import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.particles.SimpleParticleType;
 import org.jetbrains.annotations.Nullable;
 
-/** Fumée de feu de camp noircie : cosy (courte) ou signal (haute). */
+// fumee noire ptite ou grosse
 public class BlackSmokeParticleProvider implements ParticleProvider<SimpleParticleType> {
     private final ParticleProvider<SimpleParticleType> inner;
 

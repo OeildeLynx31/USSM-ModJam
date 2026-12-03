@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=south": {
+    "facing=south,lit=true": {
       "model": "the_undervoid:block/ash_heart"
     },
-    "facing=west": {
+    "facing=south,lit=false": {
+      "model": "the_undervoid:block/ash_heart_unlit"
+    },
+    "facing=west,lit=true": {
       "model": "the_undervoid:block/ash_heart",
       "y": 90
     },
-    "facing=north": {
+    "facing=west,lit=false": {
+      "model": "the_undervoid:block/ash_heart_unlit",
+      "y": 90
+    },
+    "facing=north,lit=true": {
       "model": "the_undervoid:block/ash_heart",
       "y": 180
     },
-    "facing=east": {
+    "facing=north,lit=false": {
+      "model": "the_undervoid:block/ash_heart_unlit",
+      "y": 180
+    },
+    "facing=east,lit=true": {
       "model": "the_undervoid:block/ash_heart",
+      "y": 270
+    },
+    "facing=east,lit=false": {
+      "model": "the_undervoid:block/ash_heart_unlit",
       "y": 270
     }
   }

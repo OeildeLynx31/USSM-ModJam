@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": { "type": "minecraft:uniform", "min": 4, "max": 6 },
+      "entries": [
+        { "type": "minecraft:item", "name": "the_undervoid:void_matter", "weight": 4 },
+        { "type": "minecraft:item", "name": "the_undervoid:bloom_flower", "weight": 6 },
+        { "type": "minecraft:item", "name": "minecraft:gold_ingot", "weight": 4 },
+        { "type": "minecraft:item", "name": "minecraft:iron_ingot", "weight": 5 },
+        { "type": "minecraft:item", "name": "minecraft:bone", "weight": 7 },
+        { "type": "minecraft:item", "name": "minecraft:string", "weight": 4 },
+        { "type": "minecraft:item", "name": "minecraft:coal", "weight": 4 }
+      ],
+      "functions": [
+        {
+          "function": "minecraft:set_count",
+          "count": { "type": "minecraft:uniform", "min": 2, "max": 4 }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:item", "name": "the_undervoid:blade_fragment", "weight": 8 },
+        { "type": "minecraft:item", "name": "minecraft:enchanted_golden_apple", "weight": 8 },
+        { "type": "minecraft:item", "name": "minecraft:golden_apple", "weight": 22 },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 23,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": { "type": "minecraft:uniform", "min": 1, "max": 2 }
+            }
+          ]
+        },
+        { "type": "minecraft:empty", "weight": 39 }
+      ]
+    }
+  ]
+}

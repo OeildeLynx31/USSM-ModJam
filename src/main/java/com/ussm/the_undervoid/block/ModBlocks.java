@@ -304,7 +304,7 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> ASH_HEART = registerBlock("ash_heart",
             () -> new AshHeartBlock(BlockBehaviour.Properties.of().strength(50f, 3600000f).requiresCorrectToolForDrops()
-                    .noLootTable().sound(SoundType.STONE).noOcclusion().lightLevel(state -> 15)));
+                    .noLootTable().sound(SoundType.STONE).noOcclusion().lightLevel(state -> state.getValue(AshHeartBlock.LIT) ? 15 : 0)));
 
     // <-_-_-_-_-_-_-_--_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_->
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
