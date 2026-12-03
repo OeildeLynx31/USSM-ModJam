@@ -96,6 +96,7 @@ public class UnderVoidMod {
                 output.accept(ModItems.HAZMAT_BOOTS.get());
                 output.accept(ModItems.BLADE_FRAGMENT.get());
                 output.accept(ModItems.KATANA.get());
+                output.accept(ModBlocks.ASH_HEART.asItem());
                 output.accept(ModItems.VOID_MATTER.get());
                 output.accept(ModItems.UNSTABLE_MATTER.get());
                 output.accept(ModItems.VOID_STABILIZER.get());

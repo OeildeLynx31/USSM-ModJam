@@ -20,6 +20,9 @@ public class ModParticles {
     public static final Supplier<SimpleParticleType> BLACK_SMOKE =
             PARTICLE_TYPES.register("black_smoke", () -> new SimpleParticleType(false));
 
+    public static final Supplier<SimpleParticleType> BLACK_SIGNAL_SMOKE =
+            PARTICLE_TYPES.register("black_signal_smoke", () -> new SimpleParticleType(false));
+
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FALLING_VOID_LEAF =
             PARTICLE_TYPES.register("falling_void_leaf", () -> new SimpleParticleType(false));
 

@@ -1,7 +1,9 @@
 package com.ussm.the_undervoid.item.custom;
 
+import com.ussm.the_undervoid.block.entity.AshHeartBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -51,7 +53,13 @@ public class VoidBallProjectile extends ThrowableItemProjectile {
     @Override
     protected void onHitBlock(BlockHitResult result) {
         super.onHitBlock(result);
-        activate(result.getLocation());
+        Vec3 position = result.getLocation();
+        if (!activated && level() instanceof ServerLevel level
+                && level.getBlockEntity(result.getBlockPos()) instanceof AshHeartBlockEntity heart
+                && heart.startRitual(level, this)) {
+            position = heart.smokeTarget();
+        }
+        activate(position);
     }
 
     @Override

@@ -16,6 +16,9 @@ public class ModBlockEntities {
     public static final Supplier<BlockEntityType<SanityTotemBlockEntity>> SANITY_TOTEM =
             BLOCK_ENTITIES.register("sanity_totem", () ->
                     BlockEntityType.Builder.of(SanityTotemBlockEntity::new, ModBlocks.SANITY_TOTEM.get()).build(null));
+    public static final Supplier<BlockEntityType<AshHeartBlockEntity>> ASH_HEART =
+            BLOCK_ENTITIES.register("ash_heart", () ->
+                    BlockEntityType.Builder.of(AshHeartBlockEntity::new, ModBlocks.ASH_HEART.get()).build(null));
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);

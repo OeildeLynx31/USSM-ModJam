@@ -302,6 +302,9 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops().sound(SoundType.NETHERITE_BLOCK).pushReaction(PushReaction.BLOCK)
                     .lightLevel(state -> state.getValue(BedrockBreakerBlock.CHARGING) ? 12 : 0)));
 
+    public static final DeferredBlock<Block> ASH_HEART = registerBlock("ash_heart",
+            () -> new AshHeartBlock(BlockBehaviour.Properties.of().strength(50f, 3600000f).requiresCorrectToolForDrops()
+                    .noLootTable().sound(SoundType.STONE).noOcclusion().lightLevel(state -> state.getValue(AshHeartBlock.LIT) ? 15 : 0)));
 
     // <-_-_-_-_-_-_-_--_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_->
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
