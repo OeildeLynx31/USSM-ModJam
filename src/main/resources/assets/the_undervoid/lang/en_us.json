@@ -195,5 +195,7 @@
   "the_undervoid.configuration.sanityTotemGain": "Sanity restored by the totem",
   "the_undervoid.configuration.sanityTotemCooldownSeconds": "Sanity totem cooldown (seconds)",
   "item.the_undervoid.poison_mushroom": "Poison Mushroom",
-  "block.the_undervoid.ash_heart": "Ash Heart"
+  "block.the_undervoid.ash_heart": "Ash Heart",
+  "item.false_bloom_mushroom": "Suspicious Mushroom",
+  "message.the_undervoid.temple_chest_locked": "The chest is sealed by a strange black smoke..?"
 }

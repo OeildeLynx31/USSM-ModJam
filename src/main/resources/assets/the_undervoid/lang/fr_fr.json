@@ -195,5 +195,8 @@
   "the_undervoid.configuration.sanityTotemGain": "Santé mentale rendue par le totem",
   "the_undervoid.configuration.sanityTotemCooldownSeconds": "Recharge du totem de santé mentale (secondes)",
   "item.the_undervoid.poison_mushroom": "Champi empoisonné",
-  "block.the_undervoid.ash_heart": "Cœur de cendres"
+  "block.the_undervoid.ash_heart": "Cœur de cendres",
+  "item.false_bloom_mushroom": "Champignon bizarre",
+  "message.the_undervoid.temple_chest_locked": "Le coffre est scellé par une étrange fumée noire.."
+
 }

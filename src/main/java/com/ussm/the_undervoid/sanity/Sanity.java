@@ -124,7 +124,7 @@ public class Sanity {
                 miasma = true;
                 add(player, (float) -Config.MIASMA_SANITY_LOSS.get());
             } else if (biome.is(ModBiomes.BLOOM)) {
-                add(player, Config.BLOOM_GAIN.get().floatValue(), euphoriaThreshold);
+                add(player, Config.BLOOM_GAIN.get().floatValue());
             } else if (player.getEyeY() >= GLOOM_SURFACE_Y) {
                 add(player, -Config.GLOOM_SURFACE_LOSS.get().floatValue());
             } else {
