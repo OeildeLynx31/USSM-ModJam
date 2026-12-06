@@ -1,4 +1,6 @@
 {
+  "effect.the_undervoid.screen_glitch": "FUIS.",
+  "commands.the_undervoid.glitch.success": "Effet glitch envoyé à %s joueur(s).",
   "itemGroup.the_undervoid": "Mod Jam USSM",
   "block.the_undervoid.void_stone": "Pierre sombre",
   "block.the_undervoid.dirty_void_stone": "Pierre sombre herbeuse",
@@ -198,5 +200,4 @@
   "block.the_undervoid.ash_heart": "Cœur de cendres",
   "item.false_bloom_mushroom": "Champignon bizarre",
   "message.the_undervoid.temple_chest_locked": "Le coffre est scellé par une étrange fumée noire.."
-
 }

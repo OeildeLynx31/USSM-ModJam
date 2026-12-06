@@ -1,4 +1,6 @@
 {
+  "effect.the_undervoid.screen_glitch": "RUN. THEY'RE COMING.",
+  "commands.the_undervoid.glitch.success": "Glitch sent to %s player(s).",
   "itemGroup.the_undervoid": "USSM Mod Jam",
   "block.the_undervoid.void_stone": "Dark Stone",
   "block.the_undervoid.dirty_void_stone": "Dark Grass Stone",
@@ -196,6 +198,6 @@
   "the_undervoid.configuration.sanityTotemCooldownSeconds": "Sanity totem cooldown (seconds)",
   "item.the_undervoid.poison_mushroom": "Poison Mushroom",
   "block.the_undervoid.ash_heart": "Ash Heart",
-  "item.false_bloom_mushroom": "Suspicious Mushroom",
+  "block.false_bloom_mushroom": "Suspicious Mushroom",
   "message.the_undervoid.temple_chest_locked": "The chest is sealed by a strange black smoke..?"
 }

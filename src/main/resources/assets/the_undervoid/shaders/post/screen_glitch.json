@@ -1,0 +1,15 @@
+{
+  "targets": ["glitch_buffer"],
+  "passes": [
+    {
+      "name": "the_undervoid:screen_glitch",
+      "intarget": "minecraft:main",
+      "outtarget": "glitch_buffer"
+    },
+    {
+      "name": "minecraft:blit",
+      "intarget": "glitch_buffer",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}
