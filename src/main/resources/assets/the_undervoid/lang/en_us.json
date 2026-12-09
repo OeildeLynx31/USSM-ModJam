@@ -199,5 +199,9 @@
   "item.the_undervoid.poison_mushroom": "Poison Mushroom",
   "block.the_undervoid.ash_heart": "Ash Heart",
   "block.false_bloom_mushroom": "Suspicious Mushroom",
-  "message.the_undervoid.temple_chest_locked": "The chest is sealed by a strange black smoke..?"
+  "message.the_undervoid.temple_chest_locked": "The chest is sealed by a strange black smoke..?",
+  "block.the_undervoid.hazmat_corpse_1": "Hazmat Corpse (Impaled)",
+  "block.the_undervoid.hazmat_corpse_2": "Hazmat Corpse (Sitting)",
+  "block.the_undervoid.hazmat_corpse_3": "Hazmat Corpse (Lying)",
+  "block.the_undervoid.spike": "Spike"
 }

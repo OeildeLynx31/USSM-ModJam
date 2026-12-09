@@ -1,0 +1,74 @@
+{
+  "credit": "Made with Blockbench",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "the_undervoid:block/spike",
+    "particle": "the_undervoid:block/spike"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        9
+      ],
+      "to": [
+        11,
+        30,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0,
+            0.0,
+            6.0,
+            7.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            6.0,
+            0.0,
+            8.0,
+            7.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        5
+      ],
+      "to": [
+        7,
+        30,
+        13
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.0,
+            2.0,
+            2.0,
+            9.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            2.0,
+            2.0,
+            4.0,
+            9.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

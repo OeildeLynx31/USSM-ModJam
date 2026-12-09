@@ -50,6 +50,10 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.CLAW_STALK.get());
         dropSelf(ModBlocks.VENOM_DART_FLOWER.get());
         dropSelf(ModBlocks.SPORETHORN.get());
+        dropSelf(ModBlocks.HAZMAT_CORPSE_1.get());
+        dropSelf(ModBlocks.HAZMAT_CORPSE_2.get());
+        dropSelf(ModBlocks.HAZMAT_CORPSE_3.get());
+        dropSelf(ModBlocks.SPIKE.get());
         add(ModBlocks.DIRTY_VOID_STONE.get(), block -> createSingleItemTableWithSilkTouch(block, ModBlocks.VOID_STONE.get()));
         dropSelf(ModBlocks.BEDROCK_BREAKER.get());
 

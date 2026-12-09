@@ -32,6 +32,16 @@ public class ModBlocks {
             () -> new SanityTotemBlock(BlockBehaviour.Properties.of().strength(3f, 6f)
                     .sound(SoundType.DEEPSLATE).noOcclusion().lightLevel(state -> 7)));
 
+    public static final DeferredBlock<Block> HAZMAT_CORPSE_1 = registerBlock("hazmat_corpse_1",
+            () -> new HazmatCorpseBlock(BlockBehaviour.Properties.of().strength(1f).sound(SoundType.WOOL).noOcclusion(), 1));
+    public static final DeferredBlock<Block> HAZMAT_CORPSE_2 = registerBlock("hazmat_corpse_2",
+            () -> new HazmatCorpseBlock(BlockBehaviour.Properties.of().strength(1f).sound(SoundType.WOOL).noOcclusion(), 2));
+    public static final DeferredBlock<Block> HAZMAT_CORPSE_3 = registerBlock("hazmat_corpse_3",
+            () -> new HazmatCorpseBlock(BlockBehaviour.Properties.of().strength(1f).sound(SoundType.WOOL).noOcclusion(), 3));
+
+    public static final DeferredBlock<Block> SPIKE = registerBlock("spike",
+            () -> new SpikeBlock(BlockBehaviour.Properties.of().strength(2f).sound(SoundType.METAL).noOcclusion()));
+
     public static final DeferredBlock<Block> VOID_STONE = registerBlock("void_stone",
             () -> new VoidStone(BlockBehaviour.Properties.of().strength(1.5f)
                     .sound(SoundType.STONE)));

@@ -199,5 +199,9 @@
   "item.the_undervoid.poison_mushroom": "Champi empoisonné",
   "block.the_undervoid.ash_heart": "Cœur de cendres",
   "item.false_bloom_mushroom": "Champignon bizarre",
-  "message.the_undervoid.temple_chest_locked": "Le coffre est scellé par une étrange fumée noire.."
+  "message.the_undervoid.temple_chest_locked": "Le coffre est scellé par une étrange fumée noire..",
+  "block.the_undervoid.hazmat_corpse_1": "Cadavre en hazmat (sur le pic)",
+  "block.the_undervoid.hazmat_corpse_2": "Cadavre en hazmat (assis)",
+  "block.the_undervoid.hazmat_corpse_3": "Cadavre en hazmat (allongé)",
+  "block.the_undervoid.spike": "Pic"
 }

@@ -43,6 +43,7 @@ public class ModClientEvents {
         event.registerEntityRenderer(ModEntities.FLOATING_LIGHT.get(), FloatingLightRenderer::new);
         event.registerEntityRenderer(ModEntities.CARNIVOROUS_PLANT.get(), CarnivorousPlantRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SANITY_TOTEM.get(), SanityTotemRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.HAZMAT_CORPSE.get(), HazmatCorpseRenderer::new);
     }
 
     @SubscribeEvent
@@ -56,6 +57,9 @@ public class ModClientEvents {
         event.registerLayerDefinition(CarnivorousPlantModel.LAYER_LOCATION, CarnivorousPlantModel::createBodyLayer);
         event.registerLayerDefinition(MimicTrueFormModel.LAYER_LOCATION, MimicTrueFormModel::createBodyLayer);
         event.registerLayerDefinition(SanityTotemModel.LAYER_LOCATION, SanityTotemModel::createBodyLayer);
+        event.registerLayerDefinition(HazmatCorpseModel.LAYERS[0], HazmatCorpseModel::createBodyLayer1);
+        event.registerLayerDefinition(HazmatCorpseModel.LAYERS[1], HazmatCorpseModel::createBodyLayer2);
+        event.registerLayerDefinition(HazmatCorpseModel.LAYERS[2], HazmatCorpseModel::createBodyLayer3);
     }
 
     @SubscribeEvent
@@ -69,6 +73,16 @@ public class ModClientEvents {
                 return renderer;
             }
         }, ModBlocks.SANITY_TOTEM.asItem());
+
+        event.registerItem(new IClientItemExtensions() {
+            private HazmatCorpseItemRenderer renderer;
+
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (renderer == null) renderer = new HazmatCorpseItemRenderer();
+                return renderer;
+            }
+        }, ModBlocks.HAZMAT_CORPSE_1.asItem(), ModBlocks.HAZMAT_CORPSE_2.asItem(), ModBlocks.HAZMAT_CORPSE_3.asItem());
     }
 
     @SubscribeEvent

@@ -19,6 +19,10 @@ public class ModBlockEntities {
     public static final Supplier<BlockEntityType<AshHeartBlockEntity>> ASH_HEART =
             BLOCK_ENTITIES.register("ash_heart", () ->
                     BlockEntityType.Builder.of(AshHeartBlockEntity::new, ModBlocks.ASH_HEART.get()).build(null));
+    public static final Supplier<BlockEntityType<HazmatCorpseBlockEntity>> HAZMAT_CORPSE =
+            BLOCK_ENTITIES.register("hazmat_corpse", () ->
+                    BlockEntityType.Builder.of(HazmatCorpseBlockEntity::new,
+                            ModBlocks.HAZMAT_CORPSE_1.get(), ModBlocks.HAZMAT_CORPSE_2.get(), ModBlocks.HAZMAT_CORPSE_3.get()).build(null));
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);

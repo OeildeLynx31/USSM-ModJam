@@ -94,6 +94,10 @@ public class UnderVoidMod {
                 output.accept(ModItems.HAZMAT_SUIT.get());
                 output.accept(ModItems.HAZMAT_LEGGINGS.get());
                 output.accept(ModItems.HAZMAT_BOOTS.get());
+                output.accept(ModBlocks.HAZMAT_CORPSE_1.asItem());
+                output.accept(ModBlocks.HAZMAT_CORPSE_2.asItem());
+                output.accept(ModBlocks.HAZMAT_CORPSE_3.asItem());
+                output.accept(ModBlocks.SPIKE.asItem());
                 output.accept(ModItems.BLADE_FRAGMENT.get());
                 output.accept(ModItems.KATANA.get());
                 output.accept(ModBlocks.ASH_HEART.asItem());
