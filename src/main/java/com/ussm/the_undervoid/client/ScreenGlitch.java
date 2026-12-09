@@ -15,6 +15,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.sounds.SoundEvent;
 
 import java.io.IOException;
 
@@ -24,6 +26,7 @@ public final class ScreenGlitch {
             UnderVoidMod.MODID, "shaders/post/screen_glitch.json");
     private static final Component MESSAGE = Component.translatable("effect.the_undervoid.screen_glitch");
     private static final long DURATION_MS = 1800;
+    private static final SoundEvent SOUND = SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(UnderVoidMod.MODID, "glitch"));
     private static boolean pending;
     private static long startedAt;
     private static Process desktop;
@@ -31,6 +34,8 @@ public final class ScreenGlitch {
     private static PostChain chain;
     private static int width;
     private static int height;
+    private static final long SOUND_DELAY_MS = 600;
+    private static long soundAt;
 
     private ScreenGlitch() {
     }
@@ -43,6 +48,12 @@ public final class ScreenGlitch {
 
     @SubscribeEvent
     public static void onRenderFrame(RenderFrameEvent.Post event) {
+        if (soundAt != 0 && Util.getMillis() >= soundAt) {
+            soundAt = 0;
+            if (Minecraft.getInstance().level != null) {
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SOUND, 1.0f));
+            }
+        }
         if (!pending && desktop == null && chain == null) {
             return;
         }
@@ -58,6 +69,7 @@ public final class ScreenGlitch {
         long now = Util.getMillis();
         if (pending) {
             pending = false;
+            soundAt = now + SOUND_DELAY_MS;
             if (!Minecraft.ON_OSX && minecraft.isWindowActive() && !minecraft.getWindow().isFullscreen()) {
                 try {
                     desktop = DesktopGlitch.start(MESSAGE.getString(), DURATION_MS);
