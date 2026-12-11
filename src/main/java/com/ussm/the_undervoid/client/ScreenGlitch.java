@@ -71,7 +71,7 @@ public final class ScreenGlitch {
             pending = false;
             soundAt = now + SOUND_DELAY_MS;
             if (!Minecraft.ON_OSX && minecraft.isWindowActive() && !minecraft.getWindow().isFullscreen()) {
-                try {
+                  try {
                     desktop = DesktopGlitch.start(MESSAGE.getString(), DURATION_MS);
                     desktopDeadline = now + 12000;
                     return;
