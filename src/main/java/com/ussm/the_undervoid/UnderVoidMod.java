@@ -124,6 +124,13 @@ public class UnderVoidMod {
                 output.accept(ModBlocks.GHOST_FERN_BLOOM.asItem());
             }).build());
 
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> LORE_TAB = CREATIVE_MODE_TABS.register("lore",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.the_undervoid.lore"))
+                    .icon(() -> ModItems.HAZMAT_JOURNAL.get().getDefaultInstance())
+                    .displayItems((parameters, output) -> ModItems.HAZMAT_JOURNAL.get().addToTab(output))
+                    .build());
+
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public UnderVoidMod(IEventBus modEventBus, ModContainer modContainer) {

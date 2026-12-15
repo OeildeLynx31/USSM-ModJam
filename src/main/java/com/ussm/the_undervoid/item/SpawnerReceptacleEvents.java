@@ -65,7 +65,6 @@ public class SpawnerReceptacleEvents {
             }
 
             Block.popResource(level, pos, stack);
-            receptacle.shrink(1);
             level.playSound(null, player, SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1f, 1f);
             PacketDistributor.sendToPlayer(player, SpawnerCapturePayload.INSTANCE);
         }));

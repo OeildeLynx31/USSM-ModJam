@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "the_undervoid:item/dictaphone"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "the_undervoid:item/dictaphone_2"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "the_undervoid:item/dictaphone_3"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "the_undervoid:item/dictaphone_4"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "the_undervoid:item/dictaphone_5"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "the_undervoid:item/dictaphone_6"
+    }
+  ]
+}
