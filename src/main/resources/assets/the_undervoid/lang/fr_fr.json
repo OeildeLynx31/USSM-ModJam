@@ -230,6 +230,7 @@
   "the_undervoid.configuration.miasmaSanityLoss": "Perte de santé mentale par seconde dans le miasme",
   "the_undervoid.configuration.miasmaDamage": "Dégâts du miasme",
   "the_undervoid.configuration.miasmaDamageSeconds": "Secondes entre deux dégâts du miasme",
+  "the_undervoid.enera.intro": "Tu n'aurais jamais dû me réveiller",
   "the_undervoid.configuration.hallucinationIntensity": "Intensité des hallucinations",
   "the_undervoid.configuration.shaderFog": "Dessiner le brouillard de l'Entre-monde avec un pack de shaders Iris",
   "the_undervoid.configuration.shaderFogStart": "Début du brouillard avec shaders (fraction de la distance)",

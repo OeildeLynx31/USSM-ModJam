@@ -251,6 +251,7 @@
   "the_undervoid.configuration.miasmaSanityLoss": "Sanity loss per second in the miasma",
   "the_undervoid.configuration.miasmaDamage": "Miasma damage",
   "the_undervoid.configuration.miasmaDamageSeconds": "Seconds between miasma damage",
+  "the_undervoid.enera.intro": "You should never have woken me",
   "the_undervoid.configuration.hallucinationIntensity": "Hallucination intensity",
   "the_undervoid.configuration.shaderFog": "Draw the Undervoid fog when an Iris shader pack is on",
   "the_undervoid.configuration.shaderFogStart": "Where the shader fog starts (fraction of the fog distance)",

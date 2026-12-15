@@ -44,7 +44,11 @@ public class KatanaDash {
     private boolean killedPlayer, killedMob;
     private boolean finished = false;
 
-    public KatanaDash(Player player, Vec3 dir, boolean dual) {
+    // attaque chargée : plus de degats et ca va plus loin
+    private static final float CHARGED_DAMAGE = 1.6f;
+    private static final double CHARGED_DISTANCE = 1.5;
+
+    public KatanaDash(Player player, Vec3 dir, boolean dual, boolean charged) {
         this.dir = dir;
         level = player.level();
         start = new Vec3(player.getX(), player.getY(0.5), player.getZ());
@@ -57,6 +61,10 @@ public class KatanaDash {
             damage = Config.DUAL_DASH_DAMAGE.get().floatValue();
             cooldown = Config.DUAL_DASH_COOLDOWN.get();
             distance = Config.DUAL_DASH_DISTANCE.get();
+        }
+        if (charged) {
+            damage *= CHARGED_DAMAGE;
+            distance *= CHARGED_DISTANCE;
         }
 
         BlockHitResult hit = level.clip(new ClipContext(start, start.add(dir.scale(distance)),

@@ -2,6 +2,7 @@ package com.ussm.the_undervoid.attachment;
 
 import com.mojang.serialization.Codec;
 import com.ussm.the_undervoid.UnderVoidMod;
+import com.ussm.the_undervoid.entity.EneraArena;
 import com.ussm.the_undervoid.item.custom.KatanaDash;
 import com.ussm.the_undervoid.item.custom.KatanaItem;
 import com.ussm.the_undervoid.sanity.Sanity;
@@ -41,6 +42,10 @@ public class ModAttachments {
     // pommes dorees mangees pour le vide (combien + quand la derniere)
     public static final Supplier<AttachmentType<Integer>> VOID_APPLES = ATTACHMENT_TYPES.register("void_apples",
             () -> AttachmentType.builder(() -> 0).build());
+    // ou renvoyer un joueur parti dans l'arene d'enera (garde a la mort et a la deco)
+    public static final Supplier<AttachmentType<EneraArena.ArenaReturn>> ARENA_RETURN = ATTACHMENT_TYPES.register("arena_return",
+            () -> AttachmentType.<EneraArena.ArenaReturn>builder(() -> null).serialize(EneraArena.ArenaReturn.CODEC).copyOnDeath().build());
+
     public static final Supplier<AttachmentType<Long>> VOID_APPLE_TIME = ATTACHMENT_TYPES.register("void_apple_time",
             () -> AttachmentType.builder(() -> 0L).build());
     public static final Supplier<AttachmentType<Long>> VOID_APPLE_START = ATTACHMENT_TYPES.register("void_apple_start",

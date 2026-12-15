@@ -166,7 +166,7 @@ public class SmokeBossEntity extends Monster {
     protected void customServerAiStep() {
         super.customServerAiStep();
         bossEvent.setProgress(getHealth() / getMaxHealth());
-        if (tickCount % 200 == 0 && level().getNearestPlayer(this, 128.0) == null) {
+        if (tickCount % 200 == 0 && !level().dimension().equals(com.ussm.the_undervoid.entity.EneraArena.ARENA) && level().getNearestPlayer(this, 128.0) == null) {
             discard();
             return;
         }

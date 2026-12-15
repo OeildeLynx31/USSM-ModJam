@@ -1,6 +1,7 @@
 package com.ussm.the_undervoid.block.entity;
 
 import com.ussm.the_undervoid.block.custom.AshHeartBlock;
+import com.ussm.the_undervoid.entity.EneraArena;
 import com.ussm.the_undervoid.entity.ModEntities;
 import com.ussm.the_undervoid.entity.custom.SmokeBossEntity;
 import com.ussm.the_undervoid.item.custom.VoidBallProjectile;
@@ -73,7 +74,7 @@ public class AshHeartBlockEntity extends BlockEntity {
 
         if (entity instanceof VoidBallProjectile ball
                 && server.getDifficulty() != Difficulty.PEACEFUL
-                && heart.spawnEnera(server, pos, state)) {
+                && (EneraArena.start(server, pos) || heart.spawnEnera(server, pos, state))) {
             ball.discard();
             for (BlockPos fire : campfiresAround(level, pos)) {
                 BlockState fireState = level.getBlockState(fire);

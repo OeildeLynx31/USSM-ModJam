@@ -1,6 +1,7 @@
 package com.ussm.the_undervoid.client;
 
 import com.ussm.the_undervoid.UnderVoidMod;
+import net.minecraft.resources.ResourceLocation;
 import com.ussm.the_undervoid.block.entity.ModBlockEntities;
 import com.ussm.the_undervoid.entity.ModEntities;
 import com.ussm.the_undervoid.particle.ModParticles;
@@ -129,5 +130,6 @@ public class ModClientEvents {
     @SubscribeEvent
     public static void registerDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
         event.register(ModDimensions.UNDERVOID_EFFECTS, new UndervoidEffects());
+        event.register(ResourceLocation.fromNamespaceAndPath(UnderVoidMod.MODID, "enera_arena"), new EneraArenaEffects());
     }
 }
