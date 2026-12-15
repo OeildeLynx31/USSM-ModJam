@@ -47,6 +47,10 @@ public class KatanaEvents {
                 && (player.onGround() || player.isInLiquid() || player.onClimbable() || player.getAbilities().flying)) {
             player.setData(ModAttachments.KATANA_UP_DASH, 0L);}
 
+        if (player.isLocalPlayer() || player instanceof ServerPlayer) {
+            KatanaItem.tickWindup(player);
+        }
+
         if(player.isLocalPlayer()) {
             KatanaDash dash = player.getExistingDataOrNull(ModAttachments.KATANA_DASH);
             if(dash != null && !dash.tickMovement(player)) {
@@ -57,7 +61,13 @@ public class KatanaEvents {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if(!(event.getEntity() instanceof ServerPlayer player)) {
+        Player entity = event.getEntity();
+        KatanaItem.Windup windup = entity.getExistingDataOrNull(ModAttachments.KATANA_WINDUP);
+        if (windup != null) {
+            windup.freeze(entity);
+        }
+
+        if(!(entity instanceof ServerPlayer player)) {
             return;
         }
 

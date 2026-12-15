@@ -26,6 +26,10 @@ public class ModItems {
     public static final DeferredItem<Item> POISON_MUSHROOM = ITEMS.register("poison_mushroom",
             () -> new Item(new Item.Properties()));
 
+    public static final DeferredItem<HazmatJournalItem> HAZMAT_JOURNAL = ITEMS.register("hazmat_journal",
+            () -> new HazmatJournalItem(new Item.Properties()));
+    public static final DeferredItem<DictaphoneItem> DICTAPHONE = ITEMS.register("dictaphone",
+            () -> new DictaphoneItem(new Item.Properties()));
     public static final DeferredItem<Item> HAZMAT_FABRIC = ITEMS.register("hazmat_fabric",
             () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> HAZMAT_MASK = ITEMS.register("hazmat_mask",

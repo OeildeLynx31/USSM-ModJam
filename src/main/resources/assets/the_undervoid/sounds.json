@@ -1,0 +1,103 @@
+{
+  "glitch": {
+    "sounds": [
+      "the_undervoid:glitch"
+    ]
+  },
+  "dictaphone/fr/lise_1": {
+    "sounds": [
+      {
+        "name": "the_undervoid:dictaphone/fr/lise_1",
+        "stream": true
+      }
+    ]
+  },
+  "dictaphone/fr/lise_2": {
+    "sounds": [
+      {
+        "name": "the_undervoid:dictaphone/fr/lise_2",
+        "stream": true
+      }
+    ]
+  },
+  "dictaphone/fr/alma_1": {
+    "sounds": [
+      {
+        "name": "the_undervoid:dictaphone/fr/alma_1",
+        "stream": true
+      }
+    ]
+  },
+  "dictaphone/fr/alma_2": {
+    "sounds": [
+      {
+        "name": "the_undervoid:dictaphone/fr/alma_2",
+        "stream": true
+      }
+    ]
+  },
+  "dictaphone/fr/june_1": {
+    "sounds": [
+      {
+        "name": "the_undervoid:dictaphone/fr/june_1",
+        "stream": true
+      }
+    ]
+  },
+  "dictaphone/fr/june_2": {
+    "sounds": [
+      {
+        "name": "the_undervoid:dictaphone/fr/june_2",
+        "stream": true
+      }
+    ]
+  },
+  "dictaphone/en/lise_1": {
+    "sounds": [
+      {
+        "name": "the_undervoid:dictaphone/en/lise_1",
+        "stream": true
+      }
+    ]
+  },
+  "dictaphone/en/lise_2": {
+    "sounds": [
+      {
+        "name": "the_undervoid:dictaphone/en/lise_2",
+        "stream": true
+      }
+    ]
+  },
+  "dictaphone/en/alma_1": {
+    "sounds": [
+      {
+        "name": "the_undervoid:dictaphone/en/alma_1",
+        "stream": true
+      }
+    ]
+  },
+  "dictaphone/en/alma_2": {
+    "sounds": [
+      {
+        "name": "the_undervoid:dictaphone/en/alma_2",
+        "stream": true
+      }
+    ]
+  },
+  "dictaphone/en/june_1": {
+    "sounds": [
+      {
+        "name": "the_undervoid:dictaphone/en/june_1",
+        "stream": true
+      }
+    ]
+  },
+  "dictaphone/en/june_2": {
+    "sounds": [
+      {
+        "name": "the_undervoid:dictaphone/en/june_2",
+        "stream": true
+      }
+    ]
+  }
+}

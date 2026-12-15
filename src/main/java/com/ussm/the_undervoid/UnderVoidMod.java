@@ -96,8 +96,13 @@ public class UnderVoidMod {
                 output.accept(ModItems.HAZMAT_SUIT.get());
                 output.accept(ModItems.HAZMAT_LEGGINGS.get());
                 output.accept(ModItems.HAZMAT_BOOTS.get());
+                output.accept(ModBlocks.HAZMAT_CORPSE_1.asItem());
+                output.accept(ModBlocks.HAZMAT_CORPSE_2.asItem());
+                output.accept(ModBlocks.HAZMAT_CORPSE_3.asItem());
+                output.accept(ModBlocks.SPIKE.asItem());
                 output.accept(ModItems.BLADE_FRAGMENT.get());
                 output.accept(ModItems.KATANA.get());
+                output.accept(ModBlocks.ASH_HEART.asItem());
                 output.accept(ModItems.VOID_MATTER.get());
                 output.accept(ModItems.UNSTABLE_MATTER.get());
                 output.accept(ModItems.VOID_STABILIZER.get());
@@ -120,6 +125,13 @@ public class UnderVoidMod {
                 output.accept(ModBlocks.DUSK_BELL.asItem());
                 output.accept(ModBlocks.GHOST_FERN_BLOOM.asItem());
             }).build());
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> LORE_TAB = CREATIVE_MODE_TABS.register("lore",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.the_undervoid.lore"))
+                    .icon(() -> ModItems.HAZMAT_JOURNAL.get().getDefaultInstance())
+                    .displayItems((parameters, output) -> ModItems.HAZMAT_JOURNAL.get().addToTab(output))
+                    .build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.

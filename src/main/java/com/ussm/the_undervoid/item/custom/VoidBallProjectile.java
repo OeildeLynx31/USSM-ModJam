@@ -1,5 +1,6 @@
 package com.ussm.the_undervoid.item.custom;
 
+import com.ussm.the_undervoid.block.entity.AshHeartBlockEntity;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -92,7 +93,13 @@ public class VoidBallProjectile extends ThrowableItemProjectile {
         super.onHitBlock(result);
         // un demi bloc devant la face touchée, sinon elle s'ouvre dans le sol
         Vec3 normal = Vec3.atLowerCornerOf(result.getDirection().getNormal());
-        activate(result.getLocation().add(normal.scale(0.5)));
+        Vec3 position = result.getLocation().add(normal.scale(0.5));
+        if (!isActive() && level() instanceof ServerLevel level
+                && level.getBlockEntity(result.getBlockPos()) instanceof AshHeartBlockEntity heart
+                && heart.startRitual(level, this)) {
+            position = heart.smokeTarget();
+        }
+        activate(position);
     }
 
     @Override

@@ -1,34 +1,2013 @@
 {
-  "loader": "neoforge:obj",
-  "model": "the_undervoid:models/item/katana_in_hand.obj",
-  "flip_v": true,
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "particle": "the_undervoid:item/katana"
-  },
-  "display": {
-    "thirdperson_righthand": {
-      "rotation": [0, -90, 55],
-      "translation": [0, 4, 0.5],
-      "scale": [0.85, 0.85, 0.85]
-    },
-    "firstperson_righthand": {
-      "rotation": [0, -90, 25],
-      "translation": [1.13, 3.2, 1.13],
-      "scale": [0.68, 0.68, 0.68]
-    },
-    "ground": {
-      "translation": [-1, -1, 0],
-      "scale": [0.5, 0.5, 0.5]
-    },
-    "head": {
-      "rotation": [0, 180, 0],
-      "translation": [0, 13, 7]
-    },
-    "fixed": {
-      "rotation": [0, 180, 0],
-      "translation": [1.5, -1.5, 0],
-      "scale": [0.75, 0.75, 0.75]
-    }
-  }
+    "textures":  {
+                     "katana":  "the_undervoid:item/katana_in_hand",
+                     "particle":  "the_undervoid:item/katana_in_hand"
+                 },
+    "elements":  [
+                     {
+                         "from":  [
+                                      1,
+                                      13.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    2,
+                                    15.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                2,
+                                                                0.5,
+                                                                1,
+                                                                2.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               1.5,
+                                                               0.5,
+                                                               2,
+                                                               2.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                1,
+                                                                0.5,
+                                                                2,
+                                                                2.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               1,
+                                                               0.5,
+                                                               1.5,
+                                                               2.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             1,
+                                                             0.5,
+                                                             2,
+                                                             1
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               1,
+                                                               2,
+                                                               2,
+                                                               2.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      2,
+                                      11,
+                                      0
+                                  ],
+                         "to":  [
+                                    2.5,
+                                    14.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                2.5,
+                                                                1.5,
+                                                                2,
+                                                                5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               2,
+                                                               1.5,
+                                                               2.5,
+                                                               5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                2,
+                                                                1.5,
+                                                                2.5,
+                                                                5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               2,
+                                                               1.5,
+                                                               2.5,
+                                                               5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             2,
+                                                             1.5,
+                                                             2.5,
+                                                             2
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               2,
+                                                               4.5,
+                                                               2.5,
+                                                               5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      2.5,
+                                      10.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    3,
+                                    14,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                3,
+                                                                2,
+                                                                2.5,
+                                                                5.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               2.5,
+                                                               2,
+                                                               3,
+                                                               5.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                2.5,
+                                                                2,
+                                                                3,
+                                                                5.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               2.5,
+                                                               2,
+                                                               3,
+                                                               5.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             2.5,
+                                                             2,
+                                                             3,
+                                                             2.5
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               2.5,
+                                                               5,
+                                                               3,
+                                                               5.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      1.5,
+                                      12.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    2,
+                                    13.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                2,
+                                                                2.5,
+                                                                1.5,
+                                                                3.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               1.5,
+                                                               2.5,
+                                                               2,
+                                                               3.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                1.5,
+                                                                2.5,
+                                                                2,
+                                                                3.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               1.5,
+                                                               2.5,
+                                                               2,
+                                                               3.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             1.5,
+                                                             2.5,
+                                                             2,
+                                                             3
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               1.5,
+                                                               3,
+                                                               2,
+                                                               3.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      3,
+                                      10,
+                                      0
+                                  ],
+                         "to":  [
+                                    3.5,
+                                    13.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                3.5,
+                                                                2.5,
+                                                                3,
+                                                                6
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               3,
+                                                               2.5,
+                                                               3.5,
+                                                               6
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                3,
+                                                                2.5,
+                                                                3.5,
+                                                                6
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               3,
+                                                               2.5,
+                                                               3.5,
+                                                               6
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             3,
+                                                             2.5,
+                                                             3.5,
+                                                             3
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               3,
+                                                               5.5,
+                                                               3.5,
+                                                               6
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      3.5,
+                                      9.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    4,
+                                    12.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                4,
+                                                                3.5,
+                                                                3.5,
+                                                                6.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               3.5,
+                                                               3.5,
+                                                               4,
+                                                               6.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                3.5,
+                                                                3.5,
+                                                                4,
+                                                                6.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               3.5,
+                                                               3.5,
+                                                               4,
+                                                               6.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             3.5,
+                                                             3.5,
+                                                             4,
+                                                             4
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               3.5,
+                                                               6,
+                                                               4,
+                                                               6.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      4,
+                                      9,
+                                      0
+                                  ],
+                         "to":  [
+                                    4.5,
+                                    11.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                4.5,
+                                                                4.5,
+                                                                4,
+                                                                7
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               4,
+                                                               4.5,
+                                                               4.5,
+                                                               7
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                4,
+                                                                4.5,
+                                                                4.5,
+                                                                7
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               4,
+                                                               4.5,
+                                                               4.5,
+                                                               7
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             4,
+                                                             4.5,
+                                                             4.5,
+                                                             5
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               4,
+                                                               6.5,
+                                                               4.5,
+                                                               7
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      4.5,
+                                      8.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    5,
+                                    11,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                5,
+                                                                5,
+                                                                4.5,
+                                                                7.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               4.5,
+                                                               5,
+                                                               5,
+                                                               7.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                4.5,
+                                                                5,
+                                                                5,
+                                                                7.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               4.5,
+                                                               5,
+                                                               5,
+                                                               7.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             4.5,
+                                                             5,
+                                                             5,
+                                                             5.5
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               4.5,
+                                                               7,
+                                                               5,
+                                                               7.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      5,
+                                      7.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    5.5,
+                                    10,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                5.5,
+                                                                6,
+                                                                5,
+                                                                8.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               5,
+                                                               6,
+                                                               5.5,
+                                                               8.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                5,
+                                                                6,
+                                                                5.5,
+                                                                8.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               5,
+                                                               6,
+                                                               5.5,
+                                                               8.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             5,
+                                                             6,
+                                                             5.5,
+                                                             6.5
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               5,
+                                                               8,
+                                                               5.5,
+                                                               8.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      5.5,
+                                      7,
+                                      0
+                                  ],
+                         "to":  [
+                                    6,
+                                    9.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                6,
+                                                                6.5,
+                                                                5.5,
+                                                                9
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               5.5,
+                                                               6.5,
+                                                               6,
+                                                               9
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                5.5,
+                                                                6.5,
+                                                                6,
+                                                                9
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               5.5,
+                                                               6.5,
+                                                               6,
+                                                               9
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             5.5,
+                                                             6.5,
+                                                             6,
+                                                             7
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               5.5,
+                                                               8.5,
+                                                               6,
+                                                               9
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      6,
+                                      7,
+                                      0
+                                  ],
+                         "to":  [
+                                    6.5,
+                                    9,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                6.5,
+                                                                7,
+                                                                6,
+                                                                9
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               6,
+                                                               7,
+                                                               6.5,
+                                                               9
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                6,
+                                                                7,
+                                                                6.5,
+                                                                9
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               6,
+                                                               7,
+                                                               6.5,
+                                                               9
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             6,
+                                                             7,
+                                                             6.5,
+                                                             7.5
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               6,
+                                                               8.5,
+                                                               6.5,
+                                                               9
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      6.5,
+                                      6.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    7,
+                                    8.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                7,
+                                                                7.5,
+                                                                6.5,
+                                                                9.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               6.5,
+                                                               7.5,
+                                                               7,
+                                                               9.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                6.5,
+                                                                7.5,
+                                                                7,
+                                                                9.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               6.5,
+                                                               7.5,
+                                                               7,
+                                                               9.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             6.5,
+                                                             7.5,
+                                                             7,
+                                                             8
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               6.5,
+                                                               9,
+                                                               7,
+                                                               9.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      7,
+                                      6,
+                                      0
+                                  ],
+                         "to":  [
+                                    7.5,
+                                    8,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                7.5,
+                                                                8,
+                                                                7,
+                                                                10
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               7,
+                                                               8,
+                                                               7.5,
+                                                               10
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                7,
+                                                                8,
+                                                                7.5,
+                                                                10
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               7,
+                                                               8,
+                                                               7.5,
+                                                               10
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             7,
+                                                             8,
+                                                             7.5,
+                                                             8.5
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               7,
+                                                               9.5,
+                                                               7.5,
+                                                               10
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      7.5,
+                                      5.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    8.5,
+                                    7.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                8.5,
+                                                                8.5,
+                                                                7.5,
+                                                                10.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               8,
+                                                               8.5,
+                                                               8.5,
+                                                               10.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                7.5,
+                                                                8.5,
+                                                                8.5,
+                                                                10.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               7.5,
+                                                               8.5,
+                                                               8,
+                                                               10.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             7.5,
+                                                             8.5,
+                                                             8.5,
+                                                             9
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               7.5,
+                                                               10,
+                                                               8.5,
+                                                               10.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      8.5,
+                                      4.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    9,
+                                    7,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                9,
+                                                                9,
+                                                                8.5,
+                                                                11.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               8.5,
+                                                               9,
+                                                               9,
+                                                               11.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                8.5,
+                                                                9,
+                                                                9,
+                                                                11.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               8.5,
+                                                               9,
+                                                               9,
+                                                               11.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             8.5,
+                                                             9,
+                                                             9,
+                                                             9.5
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               8.5,
+                                                               11,
+                                                               9,
+                                                               11.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      9,
+                                      3.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    9.5,
+                                    6.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                9.5,
+                                                                9.5,
+                                                                9,
+                                                                12.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               9,
+                                                               9.5,
+                                                               9.5,
+                                                               12.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                9,
+                                                                9.5,
+                                                                9.5,
+                                                                12.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               9,
+                                                               9.5,
+                                                               9.5,
+                                                               12.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             9,
+                                                             9.5,
+                                                             9.5,
+                                                             10
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               9,
+                                                               12,
+                                                               9.5,
+                                                               12.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      8,
+                                      5,
+                                      0
+                                  ],
+                         "to":  [
+                                    8.5,
+                                    5.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                8.5,
+                                                                10.5,
+                                                                8,
+                                                                11
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               8,
+                                                               10.5,
+                                                               8.5,
+                                                               11
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                8,
+                                                                10.5,
+                                                                8.5,
+                                                                11
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               8,
+                                                               10.5,
+                                                               8.5,
+                                                               11
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             8,
+                                                             10.5,
+                                                             8.5,
+                                                             11
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               8,
+                                                               10.5,
+                                                               8.5,
+                                                               11
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      9.5,
+                                      3.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    10,
+                                    5.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                10,
+                                                                10.5,
+                                                                9.5,
+                                                                12.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               9.5,
+                                                               10.5,
+                                                               10,
+                                                               12.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                9.5,
+                                                                10.5,
+                                                                10,
+                                                                12.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               9.5,
+                                                               10.5,
+                                                               10,
+                                                               12.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             9.5,
+                                                             10.5,
+                                                             10,
+                                                             11
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               9.5,
+                                                               12,
+                                                               10,
+                                                               12.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      10,
+                                      3.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    10.5,
+                                    5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                10.5,
+                                                                11,
+                                                                10,
+                                                                12.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               10,
+                                                               11,
+                                                               10.5,
+                                                               12.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                10,
+                                                                11,
+                                                                10.5,
+                                                                12.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               10,
+                                                               11,
+                                                               10.5,
+                                                               12.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             10,
+                                                             11,
+                                                             10.5,
+                                                             11.5
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               10,
+                                                               12,
+                                                               10.5,
+                                                               12.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      12,
+                                      1.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    12.5,
+                                    5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                12.5,
+                                                                11,
+                                                                12,
+                                                                14.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               12,
+                                                               11,
+                                                               12.5,
+                                                               14.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                12,
+                                                                11,
+                                                                12.5,
+                                                                14.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               12,
+                                                               11,
+                                                               12.5,
+                                                               14.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             12,
+                                                             11,
+                                                             12.5,
+                                                             11.5
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               12,
+                                                               14,
+                                                               12.5,
+                                                               14.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      10.5,
+                                      2,
+                                      0
+                                  ],
+                         "to":  [
+                                    11,
+                                    4.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                11,
+                                                                11.5,
+                                                                10.5,
+                                                                14
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               10.5,
+                                                               11.5,
+                                                               11,
+                                                               14
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                10.5,
+                                                                11.5,
+                                                                11,
+                                                                14
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               10.5,
+                                                               11.5,
+                                                               11,
+                                                               14
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             10.5,
+                                                             11.5,
+                                                             11,
+                                                             12
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               10.5,
+                                                               13.5,
+                                                               11,
+                                                               14
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      11.5,
+                                      2,
+                                      0
+                                  ],
+                         "to":  [
+                                    12,
+                                    4.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                12,
+                                                                11.5,
+                                                                11.5,
+                                                                14
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               11.5,
+                                                               11.5,
+                                                               12,
+                                                               14
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                11.5,
+                                                                11.5,
+                                                                12,
+                                                                14
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               11.5,
+                                                               11.5,
+                                                               12,
+                                                               14
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             11.5,
+                                                             11.5,
+                                                             12,
+                                                             12
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               11.5,
+                                                               13.5,
+                                                               12,
+                                                               14
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      11,
+                                      2,
+                                      0
+                                  ],
+                         "to":  [
+                                    11.5,
+                                    4,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                11.5,
+                                                                12,
+                                                                11,
+                                                                14
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               11,
+                                                               12,
+                                                               11.5,
+                                                               14
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                11,
+                                                                12,
+                                                                11.5,
+                                                                14
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               11,
+                                                               12,
+                                                               11.5,
+                                                               14
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             11,
+                                                             12,
+                                                             11.5,
+                                                             12.5
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               11,
+                                                               13.5,
+                                                               11.5,
+                                                               14
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      10,
+                                      2,
+                                      0
+                                  ],
+                         "to":  [
+                                    10.5,
+                                    3,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                10.5,
+                                                                13,
+                                                                10,
+                                                                14
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               10,
+                                                               13,
+                                                               10.5,
+                                                               14
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                10,
+                                                                13,
+                                                                10.5,
+                                                                14
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               10,
+                                                               13,
+                                                               10.5,
+                                                               14
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             10,
+                                                             13,
+                                                             10.5,
+                                                             13.5
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               10,
+                                                               13.5,
+                                                               10.5,
+                                                               14
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      12.5,
+                                      1.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    13,
+                                    3,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                13,
+                                                                13,
+                                                                12.5,
+                                                                14.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               12.5,
+                                                               13,
+                                                               13,
+                                                               14.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                12.5,
+                                                                13,
+                                                                13,
+                                                                14.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               12.5,
+                                                               13,
+                                                               13,
+                                                               14.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             12.5,
+                                                             13,
+                                                             13,
+                                                             13.5
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               12.5,
+                                                               14,
+                                                               13,
+                                                               14.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      13,
+                                      1,
+                                      0
+                                  ],
+                         "to":  [
+                                    13.5,
+                                    2.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                13.5,
+                                                                13.5,
+                                                                13,
+                                                                15
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               13,
+                                                               13.5,
+                                                               13.5,
+                                                               15
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                13,
+                                                                13.5,
+                                                                13.5,
+                                                                15
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               13,
+                                                               13.5,
+                                                               13.5,
+                                                               15
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             13,
+                                                             13.5,
+                                                             13.5,
+                                                             14
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               13,
+                                                               14.5,
+                                                               13.5,
+                                                               15
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      13.5,
+                                      0.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    14.5,
+                                    2,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                14.5,
+                                                                14,
+                                                                13.5,
+                                                                15.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               14,
+                                                               14,
+                                                               14.5,
+                                                               15.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                13.5,
+                                                                14,
+                                                                14.5,
+                                                                15.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               13.5,
+                                                               14,
+                                                               14,
+                                                               15.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             13.5,
+                                                             14,
+                                                             14.5,
+                                                             14.5
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               13.5,
+                                                               15,
+                                                               14.5,
+                                                               15.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      14.5,
+                                      0.5,
+                                      0
+                                  ],
+                         "to":  [
+                                    15,
+                                    1.5,
+                                    0.5
+                                ],
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                15,
+                                                                14.5,
+                                                                14.5,
+                                                                15.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "east":  {
+                                                    "uv":  [
+                                                               14.5,
+                                                               14.5,
+                                                               15,
+                                                               15.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "south":  {
+                                                     "uv":  [
+                                                                14.5,
+                                                                14.5,
+                                                                15,
+                                                                15.5
+                                                            ],
+                                                     "texture":  "#katana"
+                                                 },
+                                       "west":  {
+                                                    "uv":  [
+                                                               14.5,
+                                                               14.5,
+                                                               15,
+                                                               15.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                },
+                                       "up":  {
+                                                  "uv":  [
+                                                             14.5,
+                                                             14.5,
+                                                             15,
+                                                             15
+                                                         ],
+                                                  "texture":  "#katana"
+                                              },
+                                       "down":  {
+                                                    "uv":  [
+                                                               14.5,
+                                                               15,
+                                                               15,
+                                                               15.5
+                                                           ],
+                                                    "texture":  "#katana"
+                                                }
+                                   }
+                     }
+                 ],
+    "display":  {
+                    "thirdperson_righthand":  {
+                                                  "rotation":  [
+                                                                   50,
+                                                                   -90,
+                                                                   0
+                                                               ],
+                                                  "translation":  [
+                                                                      -7.25,
+                                                                      12.75,
+                                                                      4
+                                                                  ],
+                                                  "scale":  [
+                                                                2,
+                                                                2,
+                                                                1
+                                                            ]
+                                              },
+                    "thirdperson_lefthand":  {
+                                                 "rotation":  [
+                                                                  50,
+                                                                  90,
+                                                                  0
+                                                              ],
+                                                 "translation":  [
+                                                                     15,
+                                                                     12.75,
+                                                                     4.25
+                                                                 ],
+                                                 "scale":  [
+                                                               2,
+                                                               2,
+                                                               2
+                                                           ]
+                                             },
+                    "firstperson_righthand":  {
+                                                  "rotation":  [
+                                                                   25,
+                                                                   -85,
+                                                                   0
+                                                               ],
+                                                  "translation":  [
+                                                                      -4.25,
+                                                                      6.5,
+                                                                      0
+                                                                  ]
+                                              },
+                    "firstperson_lefthand":  {
+                                                 "rotation":  [
+                                                                  25,
+                                                                  85,
+                                                                  0
+                                                              ],
+                                                 "translation":  [
+                                                                     10,
+                                                                     6.5,
+                                                                     0
+                                                                 ]
+                                             },
+                    "ground":  {
+                                   "rotation":  [
+                                                    83,
+                                                    0,
+                                                    0
+                                                ],
+                                   "translation":  [
+                                                       0,
+                                                       -8,
+                                                       0
+                                                   ]
+                               },
+                    "fixed":  {
+                                  "rotation":  [
+                                                   0,
+                                                   0,
+                                                   140
+                                               ],
+                                  "translation":  [
+                                                      -4.25,
+                                                      -15.5,
+                                                      30.75
+                                                  ],
+                                  "scale":  [
+                                                4,
+                                                4,
+                                                4
+                                            ]
+                              },
+                    "on_shelf":  {
+                                     "translation":  [
+                                                         0,
+                                                         0,
+                                                         12.75
+                                                     ],
+                                     "scale":  [
+                                                   2,
+                                                   2,
+                                                   2
+                                               ]
+                                 }
+                }
 }

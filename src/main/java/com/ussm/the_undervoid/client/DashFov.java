@@ -9,9 +9,21 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
+import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 
 @EventBusSubscriber(modid = UnderVoidMod.MODID, value = Dist.CLIENT)
 public class DashFov {
+    @SubscribeEvent
+    public static void lockWindupMovement(MovementInputUpdateEvent event) {
+        if (!event.getEntity().hasData(ModAttachments.KATANA_WINDUP)) return;
+
+        var input = event.getInput();
+        input.leftImpulse = 0f;
+        input.forwardImpulse = 0f;
+        input.up = input.down = input.left = input.right = false;
+        input.jumping = input.shiftKeyDown = false;
+    }
+
     @SubscribeEvent
     public static void onComputeFovModifierEvent(ComputeFovModifierEvent event) {
         Player player = event.getPlayer();

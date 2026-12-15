@@ -17,6 +17,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 public class KatanaItem extends SwordItem {
+    public static final int WINDUP_TICKS = 20;
+
     public KatanaItem(Properties pProperties) {
         super(ModToolTiers.KATANA, pProperties.attributes(SwordItem.createAttributes(ModToolTiers.KATANA, 5, -2.2f))); // 8 dmg en jeu, 1.8 de vitesse
     }
@@ -30,6 +32,9 @@ public class KatanaItem extends SwordItem {
         ItemStack stack = player.getItemInHand(hand);
         if (hand == InteractionHand.OFF_HAND || player.isPassenger()) {
             return InteractionResultHolder.pass(stack);
+        }
+        if (player.hasData(ModAttachments.KATANA_WINDUP)) {
+            return InteractionResultHolder.fail(stack);
         }
 
         // accroupi = parade
@@ -45,6 +50,38 @@ public class KatanaItem extends SwordItem {
         if (player.getData(ModAttachments.KATANA_UP_DASH) != 0L) {
             return InteractionResultHolder.fail(stack);
         }
+
+        long started = level.getGameTime();
+        Windup windup = new Windup(level, player.position(), started + WINDUP_TICKS, player.getInventory().selected);
+        player.removeData(ModAttachments.KATANA_DASH);
+        player.setData(ModAttachments.KATANA_WINDUP, windup);
+        player.setData(ModAttachments.KATANA_DASH_ANIMATION_START, started);
+        windup.freeze(player);
+        return InteractionResultHolder.consume(stack);
+    }
+
+    public static void tickWindup(Player player) {
+        Windup windup = player.getExistingDataOrNull(ModAttachments.KATANA_WINDUP);
+        if (windup == null) return;
+
+        if (player.level() != windup.level() || !player.isAlive() || player.isSpectator()
+                || player.isPassenger() || player.isSleeping()
+                || player.getInventory().selected != windup.slot() || !isKatana(player.getMainHandItem())) {
+            player.removeData(ModAttachments.KATANA_WINDUP);
+            player.setData(ModAttachments.KATANA_DASH_ANIMATION_START, Long.MIN_VALUE);
+            return;
+        }
+        if (player.level().getGameTime() < windup.launchAt()) {
+            windup.freeze(player);
+            return;
+        }
+        player.removeData(ModAttachments.KATANA_WINDUP);
+        launchDash(player);
+    }
+
+    private static void launchDash(Player player) {
+        Level level = player.level();
+        ItemStack stack = player.getMainHandItem();
         Vec3 look = player.getLookAngle();
         if (player.onGround() && look.y < 0) { // sinon on fonce dans le sol
             look = Vec3.directionFromRotation(0, player.getYRot());
@@ -57,7 +94,7 @@ public class KatanaItem extends SwordItem {
             player.setData(ModAttachments.KATANA_UP_DASH, level.getGameTime() + 1);
         }
         player.resetFallDistance();
-        player.getCooldowns().addCooldown(this, dash.getCooldown());
+        player.getCooldowns().addCooldown(stack.getItem(), dash.getCooldown());
 
         if (player instanceof ServerPlayer serverPlayer) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1f, 1.2f);
@@ -67,6 +104,15 @@ public class KatanaItem extends SwordItem {
                 ModAdvancements.award(serverPlayer, ModAdvancements.TWICE_AS_SHARP);
             }
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    }
+
+    public record Windup(Level level, Vec3 position, long launchAt, int slot) {
+        public void freeze(Player player) {
+            if (player.level() != level || player.isPassenger() || !player.isAlive()) return;
+            player.setDeltaMovement(Vec3.ZERO);
+            if (!player.position().equals(position)) {
+                player.setPos(position.x, position.y, position.z);
+            }
+        }
     }
 }
