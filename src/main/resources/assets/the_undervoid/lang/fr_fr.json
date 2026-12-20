@@ -1,7 +1,7 @@
 {
   "effect.the_undervoid.screen_glitch": "FUIS.",
   "commands.the_undervoid.glitch.success": "Effet glitch envoyé à %s joueur(s).",
-  "itemGroup.the_undervoid": "Mod Jam USSM",
+  "itemGroup.the_undervoid": "The UnderVoid",
   "block.the_undervoid.void_stone": "Pierre sombre",
   "block.the_undervoid.dirty_void_stone": "Pierre sombre herbeuse",
   "block.the_undervoid.dark_dirt": "Terre sombre",
@@ -247,7 +247,7 @@
   "block.the_undervoid.moss_violet": "Violette des mousses",
   "block.the_undervoid.nightshade_bloom": "Fleur de belladone",
   "block.the_undervoid.pale_tulip": "Tulipe pâle",
-  "creativetab.the_undervoid.sanity_potions": "Potions de santé mentale",
+  "creativetab.the_undervoid.sanity_potions": "UnderVoid's effets",
   "effect.the_undervoid.distress": "Détresse",
   "effect.the_undervoid.erosion": "Érosion",
   "effect.the_undervoid.restoration": "Restauration",

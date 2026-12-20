@@ -30,7 +30,7 @@ To leave, find a **Bloom Rift** in the Bloom caves, or climb above the top of th
 - *Bloom*: caves full of flowers, hedgehogs and rifts back to the Overworld.
 - *Miasma*: purple fog zones that hurt and drain sanity very fast.
 
-**Potions.** Ten new flowers are the ingredients of the sanity potions: *Restoration* and *Distress* (instant, +/- sanity), *Erosion* (faster sanity loss), *Serenity* and *Clarity* (slower sanity loss). Most come in a normal and a strong version. They are all in the *Sanity potions* creative tab.
+**Potions.** Ten new flowers are the ingredients of the sanity potions: *Restoration* and *Distress* (instant, +/- sanity), *Erosion* (faster sanity loss), *Serenity* and *Clarity* (slower sanity loss). Most come in a normal and a strong version. They are all in the *UnderVoid's effets* creative tab.
 
 **Gear.**
 - *Hazmat suit + gas mask*: halves sanity changes and protects from the miasma. It cannot be combined with sanity potions.

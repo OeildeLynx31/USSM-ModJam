@@ -1,7 +1,7 @@
 {
   "effect.the_undervoid.screen_glitch": "RUN. THEY'RE COMING.",
   "commands.the_undervoid.glitch.success": "Glitch sent to %s player(s).",
-  "itemGroup.the_undervoid": "USSM Mod Jam",
+  "itemGroup.the_undervoid": "The UnderVoid",
   "block.the_undervoid.void_stone": "Dark Stone",
   "block.the_undervoid.dirty_void_stone": "Dark Grass Stone",
   "block.the_undervoid.dark_dirt": "Dark Dirt",
@@ -147,7 +147,7 @@
   "item.minecraft.potion.effect.restoration": "Potion of Restoration",
   "item.minecraft.potion.effect.distress": "Potion of Distress",
   "item.minecraft.potion.effect.erosion": "Potion of Erosion",
-  "creativetab.the_undervoid.sanity_potions": "Sanity Potions",
+  "creativetab.the_undervoid.sanity_potions": "UnderVoid's effets",
   "biome.the_undervoid.gloom": "Gloom",
   "biome.the_undervoid.bloom": "Bloom",
   "biome.the_undervoid.miasma": "Miasma",

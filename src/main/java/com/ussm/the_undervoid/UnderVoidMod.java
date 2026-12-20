@@ -39,13 +39,12 @@ public class UnderVoidMod {
 
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
-    // Creates a creative tab with the id "the_undervoid:example_tab" for the example item, that is placed after the combat tab
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> UNDERVOID_TAB = CREATIVE_MODE_TABS.register("the_undervoid", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.the_undervoid")) //The language key for the title of your CreativeModeTab
             .withTabsBefore(CreativeModeTabs.COMBAT)
             .icon(() -> SPAWNER_RECEPTACLE.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
-                output.accept(ModItems.SPAWNER_RECEPTACLE.get()); // Add the example item to the tab. For your own tabs, this method is preferred over the event
+                output.accept(ModItems.SPAWNER_RECEPTACLE.get());
                 output.accept(ModBlocks.VOID_STONE.asItem());
                 output.accept(ModBlocks.DIRTY_VOID_STONE.asItem());
                 output.accept(ModBlocks.DEAD_SHRUB.asItem());
