@@ -1,6 +1,7 @@
 package com.ussm.the_undervoid.sanity;
 
 import com.ussm.the_undervoid.Config;
+import com.ussm.the_undervoid.oppression.Oppression;
 import com.ussm.the_undervoid.UnderVoidMod;
 import com.ussm.the_undervoid.attachment.ModAttachments;
 import com.ussm.the_undervoid.effect.ModEffects;
@@ -156,7 +157,8 @@ public class Sanity {
         }
 
         //euphorie, si t'es trop bien dans l'undervoid ca fait mal aussi
-        if (player.level().dimension().equals(ModDimensions.UNDERVOID_DIM_LEVEL_KEY) && sanity > euphoriaThreshold) {
+        if (player.level().dimension().equals(ModDimensions.UNDERVOID_DIM_LEVEL_KEY) && sanity > euphoriaThreshold
+                && !Oppression.sheltered(player)) {
             player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0, false, false, true));
             if (player.tickCount % (20 * Config.EUPHORIA_DAMAGE_SECONDS.get()) < 20) {
                 player.hurt(damageSource(player, "euphoria"), Config.EUPHORIA_DAMAGE.get().floatValue());

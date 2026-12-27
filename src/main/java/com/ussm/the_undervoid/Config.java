@@ -54,6 +54,11 @@ public class Config {
     public static final ModConfigSpec.IntValue INSANITY_DAMAGE_SECONDS;
     public static final ModConfigSpec.IntValue MIASMA_DAMAGE_SECONDS;
 
+    public static final ModConfigSpec.BooleanValue ASH_STORMS;
+    public static final ModConfigSpec.BooleanValue LISTENER_ENABLED;
+    public static final ModConfigSpec.BooleanValue LISTENER_VOICE;
+    public static final ModConfigSpec.DoubleValue ATTENTION_RATE;
+    public static final ModConfigSpec.IntValue HUNT_COOLDOWN;
     public static final ModConfigSpec.DoubleValue HALLUCINATION_INTENSITY;
     public static final ModConfigSpec.BooleanValue SHADER_FOG;
     public static final ModConfigSpec.DoubleValue SHADER_FOG_START;
@@ -129,6 +134,14 @@ public class Config {
         server.push("sanityTotem");
         SANITY_TOTEM_GAIN = server.defineInRange("sanityTotemGain", 30.0, 0.0, 100.0);
         SANITY_TOTEM_COOLDOWN = server.defineInRange("sanityTotemCooldownSeconds", 120, 0, 3600);
+        server.pop();
+
+        server.push("oppression");
+        ASH_STORMS = server.define("ashStorms", true);
+        LISTENER_ENABLED = server.define("listenerEnabled", true);
+        LISTENER_VOICE = server.define("listenerVoice", true);
+        ATTENTION_RATE = server.defineInRange("attentionRate", 1.0, 0.1, 5.0);
+        HUNT_COOLDOWN = server.defineInRange("huntCooldown", 115, 30, 3600);
         server.pop();
 
         SERVER_SPEC = server.build();

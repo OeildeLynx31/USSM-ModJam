@@ -6,6 +6,9 @@ import com.ussm.the_undervoid.entity.EneraArena;
 import com.ussm.the_undervoid.item.custom.KatanaDash;
 import com.ussm.the_undervoid.item.custom.KatanaItem;
 import com.ussm.the_undervoid.sanity.Sanity;
+import com.ussm.the_undervoid.oppression.ListenerTunnel;
+import com.ussm.the_undervoid.oppression.Oppression;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -14,11 +17,25 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.function.Supplier;
 
 public class ModAttachments {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, UnderVoidMod.MODID);
+
+    public static final Supplier<AttachmentType<ListenerTunnel>> LISTENER_TUNNEL =
+            ATTACHMENT_TYPES.register("listener_tunnel", () -> AttachmentType.<ListenerTunnel>builder(() -> null)
+                    .serialize(ListenerTunnel.CODEC).build());
+
+    public static final Supplier<AttachmentType<Set<BlockPos>>> PLACED_GROUND =
+            ATTACHMENT_TYPES.register("placed_ground", () -> AttachmentType.<Set<BlockPos>>builder(() -> new HashSet<>())
+                    .serialize(BlockPos.CODEC.listOf().xmap(HashSet::new, List::copyOf), positions -> !positions.isEmpty()).build());
+
+    public static final Supplier<AttachmentType<Oppression>> OPPRESSION = ATTACHMENT_TYPES.register("oppression",
+            () -> AttachmentType.builder(Oppression::new).build());
 
     public static final Supplier<AttachmentType<Float>> SANITY = ATTACHMENT_TYPES.register("sanity",
             () -> AttachmentType.builder(() -> Sanity.MAX).serialize(Codec.FLOAT).sync((holder, to) -> holder == to, ByteBufCodecs.FLOAT).build());

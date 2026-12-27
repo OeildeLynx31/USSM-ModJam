@@ -153,6 +153,15 @@ public class Hedgehog extends TamableAnimal implements GeoEntity {
         builder.define(CURLED, false);
     }
 
+    public void hideFromListener() {
+        curlTimer = Math.max(curlTimer, 100);
+        if (!isCurled()) {
+            entityData.set(CURLED, true);
+            getNavigation().stop();
+            playSound(SoundEvents.ARMADILLO_ROLL, 0.85f, 1.3f);
+        }
+    }
+
     public boolean isCurled() {
         return this.entityData.get(CURLED);
     }

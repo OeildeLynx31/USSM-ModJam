@@ -1,6 +1,7 @@
 package com.ussm.the_undervoid.entity.mimic.voice;
 
 import com.ussm.the_undervoid.UnderVoidMod;
+import com.ussm.the_undervoid.oppression.Oppression;
 import com.ussm.the_undervoid.entity.custom.Mimic;
 import de.maxhenkel.voicechat.api.ForgeVoicechatPlugin;
 import de.maxhenkel.voicechat.api.VoicechatApi;
@@ -106,6 +107,9 @@ public class MimicVoicePlugin implements VoicechatPlugin {
         }
         if (!(senderConnection.getPlayer().getPlayer() instanceof ServerPlayer player)) {
             return;
+        }
+        if (!event.getPacket().isWhispering() && event.getPacket().getOpusEncodedData().length > 0) {
+            Oppression.speaking(player.getUUID());
         }
         VoiceRecorder.onPacket(player.getUUID(), event.getPacket().getOpusEncodedData(), event.getPacket().isWhispering(), () -> wrap(voicechatApi.createDecoder()));
     }

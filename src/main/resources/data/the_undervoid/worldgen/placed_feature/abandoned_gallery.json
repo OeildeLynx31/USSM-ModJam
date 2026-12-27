@@ -1,0 +1,9 @@
+{
+  "feature": "the_undervoid:abandoned_gallery",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 22
+    }
+  ]
+}

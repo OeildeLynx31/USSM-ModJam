@@ -12,6 +12,7 @@ import com.ussm.the_undervoid.item.ModItems;
 import com.ussm.the_undervoid.particle.ModParticles;
 import com.ussm.the_undervoid.potion.ModPotions;
 import com.ussm.the_undervoid.potion.ModSanityTab;
+import com.ussm.the_undervoid.oppression.OppressionSounds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -57,7 +58,7 @@ public class UnderVoidMod {
                 output.accept(ModBlocks.BEDROCK_BREAKER.asItem());
                 output.accept(ModBlocks.SANITY_TOTEM.asItem());
                 output.accept(ModBlocks.VOID_SAPLING.asItem());
-                output.accept(ModBlocks.VOID_LOG.asItem());
+                output.accept(ModBlocks.VOID_LOG.asItem()); 
                 output.accept(ModBlocks.VOID_WOOD.asItem());
                 output.accept(ModBlocks.VOID_PLANKS.asItem());
                 output.accept(ModBlocks.VOID_STAIRS.asItem());
@@ -95,9 +96,6 @@ public class UnderVoidMod {
                 output.accept(ModItems.HAZMAT_SUIT.get());
                 output.accept(ModItems.HAZMAT_LEGGINGS.get());
                 output.accept(ModItems.HAZMAT_BOOTS.get());
-                output.accept(ModBlocks.HAZMAT_CORPSE_1.asItem());
-                output.accept(ModBlocks.HAZMAT_CORPSE_2.asItem());
-                output.accept(ModBlocks.HAZMAT_CORPSE_3.asItem());
                 output.accept(ModBlocks.SPIKE.asItem());
                 output.accept(ModItems.BLADE_FRAGMENT.get());
                 output.accept(ModItems.KATANA.get());
@@ -125,13 +123,6 @@ public class UnderVoidMod {
                 output.accept(ModBlocks.GHOST_FERN_BLOOM.asItem());
             }).build());
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> LORE_TAB = CREATIVE_MODE_TABS.register("lore",
-            () -> CreativeModeTab.builder()
-                    .title(Component.translatable("itemGroup.the_undervoid.lore"))
-                    .icon(() -> ModItems.HAZMAT_JOURNAL.get().getDefaultInstance())
-                    .displayItems((parameters, output) -> ModItems.HAZMAT_JOURNAL.get().addToTab(output))
-                    .build());
-
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public UnderVoidMod(IEventBus modEventBus, ModContainer modContainer) {
@@ -150,6 +141,8 @@ public class UnderVoidMod {
         ModEntities.register(modEventBus);
         ModAttachments.register(modEventBus);
         ModParticles.register(modEventBus);
+        OppressionSounds.SOUNDS.register(modEventBus);
+        com.ussm.the_undervoid.worldgen.AbandonedGallery.FEATURES.register(modEventBus);
         ModSanityTab.register(modEventBus);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us

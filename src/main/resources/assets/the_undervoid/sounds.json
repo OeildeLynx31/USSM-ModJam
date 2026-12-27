@@ -4,100 +4,140 @@
       "the_undervoid:glitch"
     ]
   },
-  "dictaphone/fr/lise_1": {
+  "oppression/knocks": {
     "sounds": [
       {
-        "name": "the_undervoid:dictaphone/fr/lise_1",
+        "name": "the_undervoid:oppression/knocks",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_undervoid.knocks"
+  },
+  "oppression/stride": {
+    "sounds": [
+      {
+        "name": "the_undervoid:oppression/stride",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_undervoid.stride"
+  },
+  "oppression/breath": {
+    "sounds": [
+      {
+        "name": "the_undervoid:oppression/breath",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_undervoid.breath"
+  },
+  "oppression/hiss": {
+    "sounds": [
+      {
+        "name": "the_undervoid:oppression/hiss",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_undervoid.hiss"
+  },
+  "oppression/splinter": {
+    "sounds": [
+      {
+        "name": "the_undervoid:oppression/splinter",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_undervoid.splinter"
+  },
+  "oppression/rattle": {
+    "sounds": [
+      {
+        "name": "the_undervoid:oppression/rattle",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_undervoid.rattle"
+  },
+  "oppression/rumble": {
+    "sounds": [
+      {
+        "name": "the_undervoid:oppression/rumble",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.the_undervoid.rumble"
+  },
+  "oppression/wind": {
+    "sounds": [
+      {
+        "name": "the_undervoid:oppression/wind",
         "stream": true
       }
     ]
   },
-  "dictaphone/fr/lise_2": {
+  "oppression/bloom": {
     "sounds": [
       {
-        "name": "the_undervoid:dictaphone/fr/lise_2",
+        "name": "the_undervoid:oppression/bloom",
         "stream": true
       }
     ]
   },
-  "dictaphone/fr/alma_1": {
+  "oppression/gale": {
     "sounds": [
       {
-        "name": "the_undervoid:dictaphone/fr/alma_1",
+        "name": "the_undervoid:oppression/gale",
         "stream": true
       }
     ]
   },
-  "dictaphone/fr/alma_2": {
+  "oppression/retreat": {
     "sounds": [
       {
-        "name": "the_undervoid:dictaphone/fr/alma_2",
-        "stream": true
+        "name": "the_undervoid:oppression/retreat",
+        "stream": false
       }
-    ]
+    ],
+    "subtitle": "subtitles.the_undervoid.retreat"
   },
-  "dictaphone/fr/june_1": {
+  "oppression/passage": {
     "sounds": [
       {
-        "name": "the_undervoid:dictaphone/fr/june_1",
-        "stream": true
+        "name": "the_undervoid:oppression/passage"
       }
-    ]
+    ],
+    "subtitle": "subtitles.the_undervoid.passage"
   },
-  "dictaphone/fr/june_2": {
+  "oppression/filter": {
     "sounds": [
       {
-        "name": "the_undervoid:dictaphone/fr/june_2",
-        "stream": true
+        "name": "the_undervoid:oppression/filter"
       }
-    ]
+    ],
+    "subtitle": "subtitles.the_undervoid.filter"
   },
-  "dictaphone/en/lise_1": {
+  "oppression/cry": {
     "sounds": [
       {
-        "name": "the_undervoid:dictaphone/en/lise_1",
-        "stream": true
+        "name": "the_undervoid:oppression/cry"
       }
-    ]
+    ],
+    "subtitle": "subtitles.the_undervoid.cry"
   },
-  "dictaphone/en/lise_2": {
+  "oppression/cough": {
     "sounds": [
       {
-        "name": "the_undervoid:dictaphone/en/lise_2",
-        "stream": true
+        "name": "the_undervoid:oppression/cough"
       }
-    ]
+    ],
+    "subtitle": "subtitles.the_undervoid.cough"
   },
-  "dictaphone/en/alma_1": {
+  "oppression/radio": {
     "sounds": [
       {
-        "name": "the_undervoid:dictaphone/en/alma_1",
-        "stream": true
+        "name": "the_undervoid:oppression/radio"
       }
-    ]
-  },
-  "dictaphone/en/alma_2": {
-    "sounds": [
-      {
-        "name": "the_undervoid:dictaphone/en/alma_2",
-        "stream": true
-      }
-    ]
-  },
-  "dictaphone/en/june_1": {
-    "sounds": [
-      {
-        "name": "the_undervoid:dictaphone/en/june_1",
-        "stream": true
-      }
-    ]
-  },
-  "dictaphone/en/june_2": {
-    "sounds": [
-      {
-        "name": "the_undervoid:dictaphone/en/june_2",
-        "stream": true
-      }
-    ]
+    ],
+    "subtitle": "subtitles.the_undervoid.radio"
   }
 }

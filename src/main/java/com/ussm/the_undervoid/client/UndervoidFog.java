@@ -98,7 +98,7 @@ public class UndervoidFog {
     public static float fogEnd() {
         if (!inUndervoid) return Float.MAX_VALUE;
         float far = Mth.lerp(surfaceFog, UNDERGROUND_FAR, surfaceFar);
-        return Mth.lerp(miasmaFog, far, miasmaFar);
+        return Mth.lerp(miasmaFog, far, miasmaFar) * OppressionEffects.fogFactor();
     }
 
     @SubscribeEvent
@@ -118,6 +118,7 @@ public class UndervoidFog {
             far = Mth.lerp(miasma, far, miasmaFar);
         }
 
+        far *= OppressionEffects.fogFactor();
         event.setNearPlaneDistance(Math.min(event.getNearPlaneDistance(), near));
         event.setFarPlaneDistance(Math.min(event.getFarPlaneDistance(), far));
         event.setFogShape(FogShape.SPHERE);
@@ -130,6 +131,9 @@ public class UndervoidFog {
         if (!inUndervoid || camera.getFluidInCamera() != FogType.NONE) {
             return;
         }
+        float warmth = OppressionEffects.warmth();
+        event.setRed(Mth.lerp(warmth * 0.18f, event.getRed(), 0.85f));
+        event.setGreen(Mth.lerp(warmth * 0.12f, event.getGreen(), 0.55f));
         // la fausse pluie de ShaderFog assombrit le brouillard (FogRenderer.setupColor), on remet la vraie couleur
         float rain = ShaderFog.forcedRain();
         if (rain > 0f) {
@@ -137,6 +141,14 @@ public class UndervoidFog {
             event.setGreen(event.getGreen() / (1f - rain * 0.5f));
             event.setBlue(event.getBlue() / (1f - rain * 0.4f));
         }
+        float shade = 1f - OppressionEffects.shadow() * 0.66f;
+        event.setRed(event.getRed() * shade);
+        event.setGreen(event.getGreen() * shade);
+        event.setBlue(event.getBlue() * shade);
+        float ash = OppressionEffects.stormStrength();
+        event.setRed(Mth.lerp(ash, event.getRed(), 0.17f));
+        event.setGreen(Mth.lerp(ash, event.getGreen(), 0.155f));
+        event.setBlue(Mth.lerp(ash, event.getBlue(), 0.205f));
         if (!(camera.getEntity() instanceof LivingEntity entity) || entity.hasEffect(MobEffects.BLINDNESS) || entity.hasEffect(MobEffects.DARKNESS) || entity.hasEffect(MobEffects.NIGHT_VISION)) {
             return;
         }

@@ -4,6 +4,7 @@ import com.ussm.the_undervoid.UnderVoidMod;
 import com.ussm.the_undervoid.entity.custom.HerobrineEntity;
 import com.ussm.the_undervoid.entity.custom.Hedgehog;
 import com.ussm.the_undervoid.entity.custom.Mimic;
+import com.ussm.the_undervoid.entity.custom.Listener;
 import com.ussm.the_undervoid.worldgen.dimension.ModDimensions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -36,6 +37,7 @@ public class ModEntityEvents {
     @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(ModEntities.HEDGEHOG.get(), Hedgehog.createAttributes().build());
+        event.put(ModEntities.LISTENER.get(), Listener.createAttributes().build());
         event.put(ModEntities.MIMIC.get(), Mimic.createAttributes().build());
         event.put(ModEntities.HEROBRINE.get(), HerobrineEntity.createAttributes().build());
         event.put(ModEntities.SMOKE_BOSS.get(), SmokeBossEntity.createAttributes().build());

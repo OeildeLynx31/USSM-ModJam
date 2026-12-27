@@ -1,5 +1,6 @@
 package com.ussm.the_undervoid.entity.custom;
 
+import com.ussm.the_undervoid.client.OppressionEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvent;
@@ -40,7 +41,7 @@ public class FloatingLight extends AmbientCreature {
         super.tick();
         if (level().isClientSide()) {
             floatAnimationState.startIfStopped(tickCount);
-            if (random.nextInt(5) == 0) {
+            if (random.nextInt(5) == 0 && !OppressionEffects.dimLights()) {
                 this.level().addParticle(ParticleTypes.END_ROD, // GLOW rendait pas bien
                         getRandomX(0.6), getY() + 0.3 + random.nextDouble() * 0.4, getRandomZ(0.6),
                         (random.nextDouble() - 0.5) * 0.01, 0.01, (random.nextDouble() - 0.5) * 0.01);

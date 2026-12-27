@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "the_undervoid:bloom",
+    "the_undervoid:gloom",
+    "the_undervoid:void_forest",
+    "the_undervoid:miasma"
+  ],
+  "features": "the_undervoid:abandoned_gallery",
+  "step": "underground_decoration"
+}

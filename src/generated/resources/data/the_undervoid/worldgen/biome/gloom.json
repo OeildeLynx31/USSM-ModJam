@@ -59,12 +59,6 @@
     "misc": [],
     "monster": [
       {
-        "type": "minecraft:enderman",
-        "maxCount": 4,
-        "minCount": 1,
-        "weight": 20
-      },
-      {
         "type": "the_undervoid:carnivorous_plant",
         "maxCount": 1,
         "minCount": 1,

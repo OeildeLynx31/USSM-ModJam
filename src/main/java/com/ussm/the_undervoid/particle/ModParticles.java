@@ -17,6 +17,9 @@ public class ModParticles {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> MIASMA =
             PARTICLE_TYPES.register("miasma", () -> new SimpleParticleType(false));
 
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ASH_FLAKE =
+            PARTICLE_TYPES.register("ash_flake", () -> new SimpleParticleType(false));
+
     public static final Supplier<SimpleParticleType> BLACK_SMOKE =
             PARTICLE_TYPES.register("black_smoke", () -> new SimpleParticleType(false));
 

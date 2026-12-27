@@ -99,6 +99,13 @@ public class Hallucinations {
             intensity = Math.max(intensity - 0.02f, target);
         }
 
+        if (OppressionEffects.suppressHallucinations()) {
+            shadowVisible = false;
+            mirage = null;
+            stepsLeft = 0;
+            return;
+        }
+
         // battements de coeur quand ca commence a aller mal
         if (Sanity.get(player) <= Sanity.TROUBLED && --heartbeatTimer <= 0) {
             heartbeatTimer = strong ? Mth.nextInt(RANDOM, 100, 200) : Mth.nextInt(RANDOM, 200, 400);

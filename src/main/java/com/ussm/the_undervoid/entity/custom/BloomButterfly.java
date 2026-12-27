@@ -28,6 +28,31 @@ public class BloomButterfly extends AmbientCreature {
 
     @Nullable
     private BlockPos targetPosition;
+    private int fleeTicks;
+    private int hover;
+
+    public void investigate(BlockPos perch, boolean freeze) {
+        if (fleeTicks > 0) return;
+        if (freeze) hover = 28;
+        else if (level().isEmptyBlock(perch)) targetPosition = perch;
+    }
+
+    public void fleeFrom(Vec3 source) {
+        hover = 0;
+        Vec3 away = position().subtract(source).multiply(1, 0, 1).normalize();
+        if (away.lengthSqr() < 0.1) return;
+        for (float angle : new float[]{0, 0.65f, -0.65f}) {
+            Vec3 heading = away.yRot(angle);
+            for (int distance = 6; distance >= 2; distance--) {
+                BlockPos pos = BlockPos.containing(position().add(heading.scale(distance)).add(0, 1, 0));
+                if (!level().isEmptyBlock(pos)) continue;
+                targetPosition = pos;
+                fleeTicks = 48;
+                setDeltaMovement(heading.scale(0.26).add(0, 0.08, 0));
+                return;
+            }
+        }
+    }
 
     public BloomButterfly(EntityType<? extends AmbientCreature> entityType, Level level) {
         super(entityType, level);
@@ -65,7 +90,13 @@ public class BloomButterfly extends AmbientCreature {
             this.targetPosition = null;
         }
 
-        if (this.targetPosition == null || this.random.nextInt(60) == 0 || this.targetPosition.closerToCenterThan(this.position(), 1.5)) {
+        if (hover > 0) {
+            hover--;
+            setDeltaMovement(Vec3.ZERO);
+            return;
+        }
+        if (fleeTicks > 0) fleeTicks--;
+        if (this.targetPosition == null || (fleeTicks == 0 && this.random.nextInt(60) == 0) || this.targetPosition.closerToCenterThan(this.position(), 1.5)) {
             this.targetPosition = BlockPos.containing(
                     //this.getX() + (double)this.random.nextInt(7) - (double)this.random.nextInt(7),
                     this.getX() + (double)this.random.nextInt(9) - 4.0,

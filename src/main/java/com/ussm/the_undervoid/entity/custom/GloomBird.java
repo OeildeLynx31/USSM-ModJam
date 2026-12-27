@@ -59,6 +59,14 @@ public class GloomBird extends FlyingMob {
         }
     }
 
+    private Vec3 flight;
+    private int flightTicks;
+
+    public void scatter(Vec3 direction) {
+        flight = position().add(direction.scale(19)).add(0, 7, 0);
+        flightTicks = 48;
+    }
+
     private void pickAnchor() {
         BlockPos pos = blockPosition().offset(random.nextInt(33) - 16, 0, random.nextInt(33) - 16);
         if (!level().isLoaded(pos)) {
@@ -152,6 +160,11 @@ public class GloomBird extends FlyingMob {
 
         @Override
         public void tick() {
+            if (flightTicks > 0) {
+                flightTicks--;
+                getMoveControl().setWantedPosition(flight.x, flight.y, flight.z, 1);
+                return;
+            }
             if (!hasAnchor || --anchorCooldown <= 0) {
                 pickAnchor();
             }

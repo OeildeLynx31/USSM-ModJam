@@ -23,7 +23,6 @@ public class ModSanityTab {
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("creativetab." + UnderVoidMod.MODID + ".sanity_potions"))
                     .withTabsBefore(UnderVoidMod.UNDERVOID_TAB.getId())
-                    .withTabsAfter(UnderVoidMod.LORE_TAB.getId())
                     .icon(() -> {
                         ItemStack icon = new ItemStack(Items.POTION);
                         icon.set(DataComponents.POTION_CONTENTS,

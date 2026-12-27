@@ -4,6 +4,7 @@ import com.ussm.the_undervoid.UnderVoidMod;
 import com.ussm.the_undervoid.entity.custom.HerobrineEntity;
 import com.ussm.the_undervoid.entity.custom.Hedgehog;
 import com.ussm.the_undervoid.entity.custom.Mimic;
+import com.ussm.the_undervoid.entity.custom.Listener;
 import com.ussm.the_undervoid.entity.custom.ModBoatEntity;
 import com.ussm.the_undervoid.entity.custom.ModChestBoatEntity;
 import com.ussm.the_undervoid.item.custom.VoidBallProjectile;
@@ -28,6 +29,10 @@ public class ModEntities {
     public static final Supplier<EntityType<Hedgehog>> HEDGEHOG =
             ENTITY_TYPES.register("hedgehog", () -> EntityType.Builder.of(Hedgehog::new, MobCategory.CREATURE)
                     .sized(0.5f, 0.4f).build("hedgehog"));
+
+    public static final Supplier<EntityType<Listener>> LISTENER =
+            ENTITY_TYPES.register("listener", () -> EntityType.Builder.of(Listener::new, MobCategory.MONSTER)
+                    .sized(0.82f, 1.85f).eyeHeight(1.48f).clientTrackingRange(8).noSave().build("listener"));
 
     public static final Supplier<EntityType<Mimic>> MIMIC =
             ENTITY_TYPES.register("mimic", () -> EntityType.Builder.of(Mimic::new, MobCategory.MONSTER)
