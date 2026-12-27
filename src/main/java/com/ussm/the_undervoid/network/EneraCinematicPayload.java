@@ -12,7 +12,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-// heart = le coeur de cendre, pour savoir ou ouvrir la faille
 @EventBusSubscriber(modid = UnderVoidMod.MODID)
 public record EneraCinematicPayload(int stage, BlockPos heart) implements CustomPacketPayload {
     private static final Type<EneraCinematicPayload> TYPE = new Type<>(
@@ -24,7 +23,8 @@ public record EneraCinematicPayload(int stage, BlockPos heart) implements Custom
 
     @SubscribeEvent
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToClient(TYPE, CODEC, (payload, ctx) -> EneraCinematic.setStage(payload.stage(), payload.heart()));
+        event.registrar("1").playToClient(TYPE, CODEC,
+                (payload, context) -> EneraCinematic.setStage(payload.stage(), payload.heart()));
     }
 
     @Override

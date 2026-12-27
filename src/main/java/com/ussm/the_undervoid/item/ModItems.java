@@ -1,5 +1,10 @@
 package com.ussm.the_undervoid.item;
 
+import com.ussm.the_undervoid.item.custom.TechniqueScrollItem;
+import com.ussm.the_undervoid.technique.Technique;
+import com.ussm.the_undervoid.technique.Techniques;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import com.ussm.the_undervoid.UnderVoidMod;
 import net.minecraft.world.item.*;
 import net.neoforged.bus.api.IEventBus;
@@ -88,6 +93,15 @@ public class ModItems {
     public static final DeferredItem<Item> CARNIVOROUS_PLANT_SPAWN_EGG = ITEMS.register("carnivorous_plant_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.CARNIVOROUS_PLANT, 0x1fae1f, 0xff5a10, new Item.Properties()));
     //>-------------------------------------------------------
+    // un parchemin par technique de katana
+    public static final Map<String, DeferredItem<Item>> TECHNIQUE_SCROLLS = new LinkedHashMap<>();
+    static {
+        for (Technique t : Techniques.all()) {
+            TECHNIQUE_SCROLLS.put(t.id(), ITEMS.register("technique_scroll_" + t.id(),
+                    () -> new TechniqueScrollItem(t.id(), new Item.Properties().stacksTo(1).rarity(Rarity.RARE))));
+        }
+    }
+
     public static void register(IEventBus eventBus){
         ITEMS.register(eventBus);
     }

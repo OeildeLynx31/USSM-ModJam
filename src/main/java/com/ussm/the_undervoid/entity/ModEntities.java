@@ -7,6 +7,8 @@ import com.ussm.the_undervoid.entity.custom.Mimic;
 import com.ussm.the_undervoid.entity.custom.ModBoatEntity;
 import com.ussm.the_undervoid.entity.custom.ModChestBoatEntity;
 import com.ussm.the_undervoid.item.custom.VoidBallProjectile;
+import com.ussm.the_undervoid.technique.entity.EarthChunkEntity;
+import com.ussm.the_undervoid.technique.entity.VoidSlashEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -103,6 +105,14 @@ public class ModEntities {
                     .build("void_chest_boat"));
 
     //>-------------------------------------------------------
+    // techniques de katana
+    public static final Supplier<EntityType<EarthChunkEntity>> EARTH_CHUNK = ENTITY_TYPES.register("earth_chunk",
+            () -> EntityType.Builder.<EarthChunkEntity>of(EarthChunkEntity::new, MobCategory.MISC)
+                    .sized(0.98f, 0.98f).clientTrackingRange(8).updateInterval(1).build("earth_chunk"));
+    public static final Supplier<EntityType<VoidSlashEntity>> VOID_SLASH = ENTITY_TYPES.register("void_slash",
+            () -> EntityType.Builder.<VoidSlashEntity>of(VoidSlashEntity::new, MobCategory.MISC)
+                    .sized(2.0f, 0.5f).clientTrackingRange(8).updateInterval(1).build("void_slash"));
+
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
     }

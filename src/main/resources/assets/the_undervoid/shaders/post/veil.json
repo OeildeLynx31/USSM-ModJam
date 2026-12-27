@@ -1,0 +1,15 @@
+{
+  "targets": ["veil_buffer"],
+  "passes": [
+    {
+      "name": "the_undervoid:veil",
+      "intarget": "minecraft:main",
+      "outtarget": "veil_buffer"
+    },
+    {
+      "name": "minecraft:blit",
+      "intarget": "veil_buffer",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}

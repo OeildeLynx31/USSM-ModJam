@@ -41,7 +41,6 @@ import java.util.List;
 import java.util.Random;
 import java.util.function.BooleanSupplier;
 
-// cinematique d'enera cote client, le serveur envoie juste l'etape (EneraArena)
 @EventBusSubscriber(modid = UnderVoidMod.MODID, value = Dist.CLIENT)
 public class EneraCinematic {
     private static final ResourceLocation VOID = ResourceLocation.fromNamespaceAndPath(UnderVoidMod.MODID, "textures/environment/enera_void.png");
@@ -55,8 +54,13 @@ public class EneraCinematic {
     static {
         Random r = new Random(77);
         for (int i = 0; i < POINTS; i++) {
-            // grandes pointes, moyennes, et petites dents
-            JAG[i] = i % 6 == 0 ? 0.3f + r.nextFloat() * 0.35f : i % 3 == 0 ? 0.08f + r.nextFloat() * 0.15f : -0.1f + r.nextFloat() * 0.12f;
+            if (i % 6 == 0) {
+                JAG[i] = 0.3f + r.nextFloat() * 0.35f; // les grandes pointes
+            } else if (i % 3 == 0) {
+                JAG[i] = 0.08f + r.nextFloat() * 0.15f;
+            } else {
+                JAG[i] = -0.1f + r.nextFloat() * 0.12f;
+            }
         }
     }
 
@@ -67,7 +71,6 @@ public class EneraCinematic {
     private static SmokeBossEntity realBoss;
 
     public static void setStage(int newStage, BlockPos pos) {
-        //System.out.println("enera stage " + stage + " -> " + newStage);
         Minecraft mc = Minecraft.getInstance();
         if (newStage == EneraArena.RIFT) {
             mc.options.setCameraType(CameraType.FIRST_PERSON);
@@ -111,7 +114,6 @@ public class EneraCinematic {
         };
     }
 
-    // le vide par dessus l'ecran
     private static float cover(float t) {
         return switch (stage) {
             case EneraArena.RIFT -> Mth.clamp((t - (EneraArena.RIFT_TICKS - 20)) / 12f, 0f, 1f);
@@ -120,6 +122,10 @@ public class EneraCinematic {
             case EneraArena.RETURN -> 1f - Mth.clamp((t - 6) / 24f, 0f, 1f);
             default -> 0f;
         };
+    }
+
+    private static float ease(float x) {
+        return x * x * (3f - 2f * x);
     }
 
     @SubscribeEvent
@@ -132,11 +138,10 @@ public class EneraCinematic {
         input.jumping = input.shiftKeyDown = false;
     }
 
-    // zoom pendant la faille
+    // petit zoom pendant la faille, et un coup quand il chope le joueur
     @SubscribeEvent
     public static void onFov(ComputeFovModifierEvent event) {
         float zoom = switch (stage) {
-            // + un petit coup quand il chope le joueur
             case EneraArena.RIFT -> 0.08f * Mth.clamp(ticks / 130f, 0f, 1f)
                     + 0.05f * Math.max(0f, 1f - Math.abs(ticks - EneraArena.GRAB_TICK) / 8f);
             case EneraArena.IN_ARENA -> 0.08f * (1f - Mth.clamp(ticks / 80f, 0f, 1f));
@@ -150,7 +155,7 @@ public class EneraCinematic {
         Minecraft mc = Minecraft.getInstance();
         boolean inArena = mc.level != null && mc.level.dimension().equals(EneraArena.ARENA);
         if (stage == EneraArena.RIFT && ticks < 130) event.setMusic(null); // le silence avant
-        else if (inArena || stage == EneraArena.RIFT) event.setMusic(Musics.END_BOSS);
+        else if (inArena || stage == EneraArena.RIFT) event.setMusic(Musics.END_BOSS); // TODO une vraie musique pour enera
     }
 
     @SubscribeEvent
@@ -160,8 +165,10 @@ public class EneraCinematic {
         GuiGraphics g = event.getGuiGraphics();
         drawCover(g, cover(t), t);
 
-        int w = g.guiWidth(), h = g.guiHeight();
-        int bar = Math.round(h * 0.11f * smooth(bars(t)));
+        int w = g.guiWidth();
+        int h = g.guiHeight();
+        float b = bars(t);
+        int bar = Math.round(h * 0.11f * (b * b * (3f - 2f * b)));
         if (bar > 0) {
             g.fill(0, 0, w, bar, 0xFF000000);
             g.fill(0, h - bar, w, h, 0xFF000000);
@@ -169,7 +176,7 @@ public class EneraCinematic {
         if (stage == EneraArena.IN_ARENA || stage == EneraArena.FIGHT) drawLine(g, t, bar);
     }
 
-    // le vide a la place de "chargement du terrain"
+    // le vide a la place de l'ecran "chargement du terrain"
     @SubscribeEvent
     public static void onTransitionScreens(RegisterDimensionTransitionScreenEvent event) {
         event.registerIncomingEffect(EneraArena.ARENA, VoidTransitionScreen::new);
@@ -202,12 +209,11 @@ public class EneraCinematic {
         RenderSystem.disableBlend();
     }
 
-    // la phrase d'enera mot par mot
+    // la phrase d'enera, mot par mot
     private static void drawLine(GuiGraphics g, float t, int bar) {
-        float start = stage == EneraArena.IN_ARENA ? 40f : -1f;
-        if (stage == EneraArena.IN_ARENA && t < start) return;
+        if (stage == EneraArena.IN_ARENA && t < 40f) return;
         String[] words = Component.translatable("the_undervoid.enera.intro").getString().toUpperCase().split(" ");
-        int shown = stage == EneraArena.IN_ARENA ? Math.min(words.length, 1 + (int) ((t - start) / 8)) : words.length;
+        int shown = stage == EneraArena.IN_ARENA ? Math.min(words.length, 1 + (int) ((t - 40f) / 8)) : words.length;
         float alpha = stage == EneraArena.FIGHT ? 1f - Mth.clamp(t / 20f, 0f, 1f) : 1f;
         if (alpha <= 0.02f) return;
 
@@ -235,7 +241,7 @@ public class EneraCinematic {
         else if (stage == EneraArena.IN_ARENA && realBoss != null && realBoss.isAlive()) renderBossRing(event);
     }
 
-    // le sol miroir qui reflete le ciel (en vrai c'est des barrieres)
+    // le sol miroir, le truc le plus galère a faire de tout le mod
     private static void renderMirrorFloor(RenderLevelStageEvent event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
@@ -253,15 +259,18 @@ public class EneraCinematic {
         RenderType type = RenderType.entityTranslucentEmissive(SKY_REFLECT);
         VertexConsumer c = buffers.getBuffer(type);
         Matrix4f pose = event.getPoseStack().last().pose();
-        int rings = Mth.ceil(radius), seg = 64;
+        int rings = Mth.ceil(radius);
+        int seg = 64;
         for (int i = 0; i < rings; i++) {
-            float r0 = radius * i / rings, r1 = radius * (i + 1) / rings;
+            float r0 = radius * i / rings;
+            float r1 = radius * (i + 1) / rings;
             for (int j = 0; j < seg; j++) {
-                float a0 = Mth.TWO_PI * j / seg, a1 = Mth.TWO_PI * (j + 1) / seg;
+                float a0 = Mth.TWO_PI * j / seg;
+                float a1 = Mth.TWO_PI * (j + 1) / seg;
                 float[][] q = {{r0, a0}, {r1, a0}, {r1, a1}, {r0, a1}};
                 float[] us = new float[4];
                 for (int k = 0; k < 4; k++) us[k] = mirrorU(o, q[k][0], q[k][1], rot);
-                // pas de couture la ou la texture fait le tour
+                // sinon y'a une ligne moche la ou la texture se rejoint
                 float min = Math.min(Math.min(us[0], us[1]), Math.min(us[2], us[3]));
                 for (int k = 0; k < 4; k++) if (us[k] - min > 0.5f) us[k] -= 1f;
                 for (int k = 0; k < 4; k++) mirrorVertex(c, pose, o, q[k][0], q[k][1], us[k], radius);
@@ -269,10 +278,10 @@ public class EneraCinematic {
         }
         buffers.endBatch(type);
 
-        // le bord qui brille
         VertexConsumer glow = buffers.getBuffer(RenderType.lightning());
         for (int j = 0; j < seg; j++) {
-            float a0 = Mth.TWO_PI * j / seg, a1 = Mth.TWO_PI * (j + 1) / seg;
+            float a0 = Mth.TWO_PI * j / seg;
+            float a1 = Mth.TWO_PI * (j + 1) / seg;
             ring(glow, pose, o, a0, a1, radius - 0.4f, radius, 0f, 0.35f);
             ring(glow, pose, o, a0, a1, radius, radius + 0.15f, 0.35f, 0f);
         }
@@ -292,8 +301,7 @@ public class EneraCinematic {
     private static void mirrorVertex(VertexConsumer c, Matrix4f pose, Vec3 o, float r, float a, float u, float radius) {
         Vec3 d = reflected(o, r, a);
         float v = 0.5f - (float) (Math.asin(Mth.clamp(d.y, -1, 1)) / Mth.PI);
-        // fondu sur le bord comme si le sol continuait
-        float alpha = 0.9f * (1f - smooth(Mth.clamp((r - (radius - 4f)) / 4f, 0f, 1f)));
+        float alpha = 0.9f * (1f - ease(Mth.clamp((r - (radius - 4f)) / 4f, 0f, 1f)));
         c.addVertex(pose, (float) o.x + Mth.cos(a) * r, (float) o.y, (float) o.z + Mth.sin(a) * r)
                 .setColor(0.72f, 0.85f, 1f, alpha).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
                 .setLight(LightTexture.FULL_BRIGHT).setNormal(0f, 1f, 0f);
@@ -302,19 +310,29 @@ public class EneraCinematic {
     private static void renderRift(RenderLevelStageEvent event) {
         Minecraft mc = Minecraft.getInstance();
         float t = ticks + event.getPartialTick().getGameTimeDeltaPartialTick(false);
-        float open = smooth(Mth.clamp((t - 10) / 70f, 0f, 1f));
+        float open = ease(Mth.clamp((t - 10) / 70f, 0f, 1f));
         if (open <= 0f) return;
 
         Vec3 cam = event.getCamera().getPosition();
         Vec3 rift = EneraArena.riftPos(heart);
-        // a la fin elle grossit d'un coup et vient sur le joueur
-        float engulf = smooth(Mth.clamp((t - 130) / 45f, 0f, 1f));
+        // a la fin elle grossit d'un coup et elle avale le joueur
+        float engulf = ease(Mth.clamp((t - 130) / 45f, 0f, 1f));
         Vec3 center = rift.lerp(cam, engulf * 0.92).subtract(cam);
+        //float grow = 1f + 20f * engulf;
         float grow = 1f + 38f * engulf * engulf * engulf;
-        float halfW = 1.7f * open * grow, halfH = 4.2f * Mth.clamp(open * 1.6f, 0f, 1f) * grow;
+        float halfW = 1.7f * open * grow;
+        float halfH = 4.2f * Mth.clamp(open * 1.6f, 0f, 1f) * grow;
 
         double len = Math.sqrt(center.x * center.x + center.z * center.z);
-        float rx = len < 1e-3 ? 1f : (float) (center.z / len), rz = len < 1e-3 ? 0f : (float) (-center.x / len);
+        float rx;
+        float rz;
+        if (len < 1e-3) {
+            rx = 1f;
+            rz = 0f;
+        } else {
+            rx = (float) (center.z / len);
+            rz = (float) (-center.x / len);
+        }
 
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
         Matrix4f pose = event.getPoseStack().last().pose();
@@ -324,7 +342,8 @@ public class EneraCinematic {
         // halo bleu derriere
         VertexConsumer glow = buffers.getBuffer(RenderType.lightning());
         for (int i = 0; i < POINTS; i++) {
-            float[] p = shape[i], q = shape[(i + 1) % POINTS];
+            float[] p = shape[i];
+            float[] q = shape[(i + 1) % POINTS];
             edgeVertex(glow, pose, center, rx, rz, 0f, 0f, 0.25f, 0.55f, 1f, 0.22f * open);
             edgeVertex(glow, pose, center, rx, rz, p[0] * 1.9f, p[1] * 1.25f, 0.25f, 0.55f, 1f, 0f);
             edgeVertex(glow, pose, center, rx, rz, q[0] * 1.9f, q[1] * 1.25f, 0.25f, 0.55f, 1f, 0f);
@@ -332,12 +351,13 @@ public class EneraCinematic {
         }
         buffers.endBatch(RenderType.lightning());
 
-        // l'interieur qui defile, plus sombre au centre
         RenderType inside = RenderType.entityTranslucentEmissive(VOID);
         VertexConsumer fill = buffers.getBuffer(inside);
-        float sx = t * 0.004f, sy = t * 0.0015f;
+        float sx = t * 0.004f;
+        float sy = t * 0.0015f;
         for (int i = 0; i < POINTS; i++) {
-            float[] p = shape[i], q = shape[(i + 1) % POINTS];
+            float[] p = shape[i];
+            float[] q = shape[(i + 1) % POINTS];
             fillVertex(fill, pose, center, rx, rz, 0f, 0f, sx, sy, 0.5f);
             fillVertex(fill, pose, center, rx, rz, p[0], p[1], sx, sy, 1f);
             fillVertex(fill, pose, center, rx, rz, q[0], q[1], sx, sy, 1f);
@@ -347,7 +367,6 @@ public class EneraCinematic {
 
         renderFakeBoss(event, buffers, rift, cam, t);
 
-        // le bord : blanc, bleu clair puis le halo
         glow = buffers.getBuffer(RenderType.lightning());
         float flicker = 0.85f + 0.15f * Mth.sin(t * 1.7f);
         float s = Math.min(grow, 4f);
@@ -359,8 +378,8 @@ public class EneraCinematic {
 
     // le faux enera sort de la faille et flotte un peu devant
     private static Vec3 fakeBossFeet(Vec3 cam, Vec3 rift, float t) {
-        float appear = smooth(Mth.clamp((t - 30) / 30f, 0f, 1f));
-        float out = smooth(Mth.clamp((t - 70) / 30f, 0f, 1f));
+        float appear = ease(Mth.clamp((t - 30) / 30f, 0f, 1f));
+        float out = ease(Mth.clamp((t - 70) / 30f, 0f, 1f));
         Vec3 dir = flatDir(rift, cam);
         return rift.add(dir.scale(-0.8 * (1 - appear) + EneraArena.PULL_DISTANCE * 0.3 * out))
                 .add(0, -1.3 + 0.12 * Mth.sin(t * 0.12f), 0);
@@ -372,7 +391,7 @@ public class EneraCinematic {
     }
 
     private static void renderFakeBoss(RenderLevelStageEvent event, MultiBufferSource.BufferSource buffers, Vec3 rift, Vec3 cam, float t) {
-        float appear = smooth(Mth.clamp((t - 30) / 30f, 0f, 1f));
+        float appear = ease(Mth.clamp((t - 30) / 30f, 0f, 1f));
         if (appear <= 0f) return;
         Minecraft mc = Minecraft.getInstance();
         if (fakeBoss == null) {
@@ -384,7 +403,7 @@ public class EneraCinematic {
         Vec3 feet = fakeBossFeet(cam, rift, t);
         Vec3 toCam = cam.subtract(feet);
         float yaw = (float) (Mth.atan2(toCam.z, toCam.x) * Mth.RAD_TO_DEG) - 90f;
-        float reach = smooth(Mth.clamp((t - (EneraArena.GRAB_TICK - 12)) / 12f, 0f, 1f));
+        float reach = ease(Mth.clamp((t - (EneraArena.GRAB_TICK - 12)) / 12f, 0f, 1f));
 
         // on bouge le modele a la main, bras gauche levé vers le joueur
         EneraModel model = renderer.getModel();
@@ -395,7 +414,7 @@ public class EneraCinematic {
         leftArm.xRot = -1.75f * reach + tremble;
         leftArm.yRot = -0.15f * reach;
         waist.getChild("Head").xRot = 0.15f * reach;
-        waist.getChild("Right Arm").xRot = 0.25f * reach; // bras du katana un peu en arriere
+        waist.getChild("Right Arm").xRot = 0.25f * reach;
 
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
@@ -413,28 +432,31 @@ public class EneraCinematic {
         if (reach > 0.5f) renderTelekinesis(event, buffers, feet, yaw, cam, t, (reach - 0.5f) * 2f);
     }
 
-    // les fils de telekinesie entre sa main et le joueur
+    // les fils de telekinesie entre sa main et le jouer
     private static void renderTelekinesis(RenderLevelStageEvent event, MultiBufferSource.BufferSource buffers, Vec3 feet,
                                           float yaw, Vec3 cam, float t, float strength) {
         float rad = yaw * Mth.DEG_TO_RAD;
         Vec3 forward = new Vec3(-Mth.sin(rad), 0, Mth.cos(rad));
         Vec3 left = new Vec3(Mth.cos(rad), 0, Mth.sin(rad));
-        // a peu pres ou est la main (epaule + bras levé)
+        // la main a peu pres, fait au pif
         Vec3 hand = feet.add(0, 2.05, 0).add(left.scale(0.45)).add(forward.scale(1.0));
         Vec3 chest = cam.add(0, -0.5, 0).add(hand.subtract(cam).normalize().scale(0.6));
 
         Matrix4f pose = event.getPoseStack().last().pose();
         VertexConsumer c = buffers.getBuffer(RenderType.lightning());
-        Vec3 h = hand.subtract(cam), e = chest.subtract(cam);
-        Vec3 along = e.subtract(h);
-        Vec3 sideA = along.cross(new Vec3(0, 1, 0)).normalize(), sideB = along.cross(sideA).normalize();
-        int strands = 5, seg = 14;
+        Vec3 h = hand.subtract(cam);
+        Vec3 end = chest.subtract(cam);
+        Vec3 along = end.subtract(h);
+        Vec3 sideA = along.cross(new Vec3(0, 1, 0)).normalize();
+        Vec3 sideB = along.cross(sideA).normalize();
+        int strands = 5;
+        int seg = 14;
         for (int k = 0; k < strands; k++) {
             float phase = k * 1.3f;
             Vec3 prev = h;
             for (int i = 1; i <= seg; i++) {
                 float f = (float) i / seg;
-                float wave = Mth.sin(f * Mth.PI) * 0.22f; // 0 aux deux bouts
+                float wave = Mth.sin(f * Mth.PI) * 0.22f;
                 Vec3 p = h.add(along.scale(f))
                         .add(sideA.scale(wave * Mth.sin(t * 0.35f + f * 6f + phase)))
                         .add(sideB.scale(wave * Mth.cos(t * 0.3f + f * 5f + phase)));
@@ -443,9 +465,9 @@ public class EneraCinematic {
                 prev = p;
             }
         }
-        // la main qui brille
         Vec3 toCam = h.scale(-1).normalize();
-        Vec3 u = toCam.cross(new Vec3(0, 1, 0)).normalize().scale(0.35 * strength), v = toCam.cross(u).normalize().scale(0.35 * strength);
+        Vec3 u = toCam.cross(new Vec3(0, 1, 0)).normalize().scale(0.35 * strength);
+        Vec3 v = toCam.cross(u).normalize().scale(0.35 * strength);
         float glow = 0.6f + 0.25f * Mth.sin(t * 0.8f);
         c.addVertex(pose, (float) (h.x - u.x - v.x), (float) (h.y - u.y - v.y), (float) (h.z - u.z - v.z)).setColor(0.5f, 0.85f, 1f, 0f);
         c.addVertex(pose, (float) (h.x + u.x - v.x), (float) (h.y + u.y - v.y), (float) (h.z + u.z - v.z)).setColor(0.5f, 0.85f, 1f, 0f);
@@ -468,12 +490,12 @@ public class EneraCinematic {
         c.addVertex(pose, (float) (b.x - side.x), (float) (b.y - side.y), (float) (b.z - side.z)).setColor(r, g, bl, alpha);
     }
 
-    // une fois attrapé on regarde enera et ca secoue
+    // une fois chopé la camera regarde enera et ca secoue
     @SubscribeEvent
     public static void onCameraAngles(ViewportEvent.ComputeCameraAngles event) {
         if (stage != EneraArena.RIFT) return;
         float t = ticks + (float) event.getPartialTick();
-        float look = smooth(Mth.clamp((t - (EneraArena.GRAB_TICK - 6)) / 16f, 0f, 1f));
+        float look = ease(Mth.clamp((t - (EneraArena.GRAB_TICK - 6)) / 16f, 0f, 1f));
         if (look <= 0f) return;
 
         Vec3 cam = event.getCamera().getPosition();
@@ -481,13 +503,13 @@ public class EneraCinematic {
         float yaw = (float) (Mth.atan2(face.z, face.x) * Mth.RAD_TO_DEG) - 90f;
         float pitch = (float) -(Mth.atan2(face.y, Math.sqrt(face.x * face.x + face.z * face.z)) * Mth.RAD_TO_DEG);
         float since = t - EneraArena.GRAB_TICK;
-        float shake = since > 0 ? 1.6f * (float) Math.exp(-since / 12f) : 0f;
+        float shake = 0f;
+        if(since > 0) shake = 1.6f * (float) Math.exp(-since / 12f);
         event.setYaw(Mth.rotLerp(look, event.getYaw(), yaw) + shake * Mth.sin(t * 2.9f));
         event.setPitch(Mth.lerp(look, event.getPitch(), pitch) + shake * Mth.sin(t * 3.7f + 1f));
         event.setRoll(look * 3f + shake * 1.5f * Mth.sin(t * 2.1f));
     }
 
-    // anneau sous enera pendant qu'il apparait
     private static void renderBossRing(RenderLevelStageEvent event) {
         Minecraft mc = Minecraft.getInstance();
         float pt = event.getPartialTick().getGameTimeDeltaPartialTick(false);
@@ -502,7 +524,8 @@ public class EneraCinematic {
         Matrix4f pose = event.getPoseStack().last().pose();
         int seg = 40;
         for (int i = 0; i < seg; i++) {
-            float a0 = Mth.TWO_PI * i / seg, a1 = Mth.TWO_PI * (i + 1) / seg;
+            float a0 = Mth.TWO_PI * i / seg;
+            float a1 = Mth.TWO_PI * (i + 1) / seg;
             ring(glow, pose, feet, a0, a1, radius - 0.35f, radius, 0f, 0.8f * fadeIn);
             ring(glow, pose, feet, a0, a1, radius, radius + 0.35f, 0.8f * fadeIn, 0f);
         }
@@ -510,24 +533,28 @@ public class EneraCinematic {
     }
 
     private static void ring(VertexConsumer c, Matrix4f pose, Vec3 o, float a0, float a1, float r0, float r1, float al0, float al1) {
-        float x = (float) o.x, y = (float) o.y, z = (float) o.z;
+        float x = (float) o.x;
+        float y = (float) o.y;
+        float z = (float) o.z;
         c.addVertex(pose, x + Mth.cos(a0) * r0, y, z + Mth.sin(a0) * r0).setColor(0.45f, 0.85f, 1f, al0);
         c.addVertex(pose, x + Mth.cos(a0) * r1, y, z + Mth.sin(a0) * r1).setColor(0.45f, 0.85f, 1f, al1);
         c.addVertex(pose, x + Mth.cos(a1) * r1, y, z + Mth.sin(a1) * r1).setColor(0.45f, 0.85f, 1f, al1);
         c.addVertex(pose, x + Mth.cos(a1) * r0, y, z + Mth.sin(a1) * r0).setColor(0.45f, 0.85f, 1f, al0);
     }
 
-    // etoile a 4 branches, plus haute que large
+    // forme d'etoile a 4 branches
     private static float[][] outline(float halfW, float halfH, float t, float jitter) {
         float[][] pts = new float[POINTS][2];
         float k = 0.7f;
         Random crack = new Random(ticks * 31L + 7);
         for (int i = 0; i < POINTS; i++) {
             float a = Mth.TWO_PI * i / POINTS;
-            float ca = Math.abs(Mth.cos(a)), sa = Math.abs(Mth.sin(a));
+            float ca = Math.abs(Mth.cos(a));
+            float sa = Math.abs(Mth.sin(a));
             float r = (float) (1.0 / Math.pow(Math.pow(ca, k) + Math.pow(sa * halfW / halfH, k), 1.0 / k));
             r *= 1f + JAG[i] * (1f + 0.25f * Mth.sin(t * 0.3f + i * 1.7f));
-            float x = Mth.cos(a) * r * halfW, y = Mth.sin(a) * r * halfW;
+            float x = Mth.cos(a) * r * halfW;
+            float y = Mth.sin(a) * r * halfW;
             if (jitter > 0f) {
                 x += (crack.nextFloat() - 0.5f) * jitter;
                 y += (crack.nextFloat() - 0.5f) * jitter;
@@ -541,8 +568,10 @@ public class EneraCinematic {
     private static void edge(VertexConsumer c, Matrix4f pose, Vec3 o, float rx, float rz, float[][] pts, float width,
                              float r, float g, float b, float alpha) {
         for (int i = 0; i < POINTS; i++) {
-            float[] p = pts[i], q = pts[(i + 1) % POINTS];
-            float pl = Math.max(1e-3f, Mth.sqrt(p[0] * p[0] + p[1] * p[1])), ql = Math.max(1e-3f, Mth.sqrt(q[0] * q[0] + q[1] * q[1]));
+            float[] p = pts[i];
+            float[] q = pts[(i + 1) % POINTS];
+            float pl = Math.max(1e-3f, Mth.sqrt(p[0] * p[0] + p[1] * p[1]));
+            float ql = Math.max(1e-3f, Mth.sqrt(q[0] * q[0] + q[1] * q[1]));
             edgeVertex(c, pose, o, rx, rz, p[0], p[1], r, g, b, alpha);
             edgeVertex(c, pose, o, rx, rz, p[0] + p[0] / pl * width, p[1] + p[1] / pl * width, r, g, b, 0f);
             edgeVertex(c, pose, o, rx, rz, q[0] + q[0] / ql * width, q[1] + q[1] / ql * width, r, g, b, 0f);
@@ -559,9 +588,5 @@ public class EneraCinematic {
         c.addVertex(pose, (float) o.x + rx * x, (float) o.y + y, (float) o.z + rz * x)
                 .setColor(0.75f * light + 0.1f, 0.85f * light + 0.1f, 1f, 0.97f).setUv(x * 0.12f + su, -y * 0.12f + sv)
                 .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(0f, 1f, 0f);
-    }
-
-    private static float smooth(float x) {
-        return x * x * (3f - 2f * x);
     }
 }

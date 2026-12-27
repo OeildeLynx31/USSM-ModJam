@@ -3,6 +3,8 @@ package com.ussm.the_undervoid.attachment;
 import com.mojang.serialization.Codec;
 import com.ussm.the_undervoid.UnderVoidMod;
 import com.ussm.the_undervoid.entity.EneraArena;
+import com.ussm.the_undervoid.technique.TechniqueData;
+import com.ussm.the_undervoid.technique.TechniqueEvents;
 import com.ussm.the_undervoid.item.custom.KatanaDash;
 import com.ussm.the_undervoid.item.custom.KatanaItem;
 import com.ussm.the_undervoid.sanity.Sanity;
@@ -74,6 +76,17 @@ public class ModAttachments {
             "katana_up_dash",
             () -> AttachmentType.builder(() -> 0L).build()
     );
+
+    // techniques de katana apprises / dans la barre / recharges (cf technique/TechniqueData)
+    public static final Supplier<AttachmentType<TechniqueData>> TECHNIQUES = ATTACHMENT_TYPES.register("techniques",
+            () -> AttachmentType.builder(() -> TechniqueData.EMPTY).serialize(TechniqueData.CODEC)
+                    .sync((holder, to) -> holder == to, TechniqueData.STREAM_CODEC).copyOnDeath().build());
+    // celle qui dure en ce moment, cote serveur seulement
+    public static final Supplier<AttachmentType<TechniqueEvents.Active>> ACTIVE_TECHNIQUE = ATTACHMENT_TYPES.register("active_technique",
+            () -> AttachmentType.<TechniqueEvents.Active>builder(() -> null).build());
+    // technique voile : game time de fin, synchro pour que les autres le voient plus du tout
+    public static final Supplier<AttachmentType<Long>> VEIL = ATTACHMENT_TYPES.register("veil",
+            () -> AttachmentType.builder(() -> 0L).sync(ByteBufCodecs.VAR_LONG).build());
 
     public static void register(IEventBus eventBus) {
         ATTACHMENT_TYPES.register(eventBus);

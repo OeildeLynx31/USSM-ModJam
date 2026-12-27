@@ -17,7 +17,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.Level;
@@ -40,6 +39,8 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.tags.DamageTypeTags;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -48,29 +49,27 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-// le rituel du coeur de cendre ouvre une faille et tp les joueurs proches dans l'arene d'enera, retour au temple a la fin
 @EventBusSubscriber(modid = UnderVoidMod.MODID)
 public class EneraArena {
     public static final ResourceKey<Level> ARENA = ResourceKey.create(Registries.DIMENSION,
             ResourceLocation.fromNamespaceAndPath(UnderVoidMod.MODID, "enera_arena"));
 
     public static final int RIFT = 1, IN_ARENA = 2, FIGHT = 3, OUTRO = 4, RETURN = 5;
-    public static final int RIFT_TICKS = 180;   // 9 s
-    public static final int SPAWN_TICKS = 150;  // anim d'apparition = 149 ticks
-    public static final int OUTRO_TICKS = 100;  // le temps de le voir mourir
+    public static final int RIFT_TICKS = 180;     // 9 secondes
+    public static final int SPAWN_TICKS = 150;
+    public static final int OUTRO_TICKS = 100;    // le temps de le voir mourir
     public static final int FADE_TICKS = 20;
-    public static final int GRAB_TICK = 107;  // quand il chope le joueur (le client l'utilise aussi)
-    public static final double PULL_DISTANCE = 5.0; // depuis la faille
+    public static final int GRAB_TICK = 107;      // quand il chope le joueur
+    public static final double PULL_DISTANCE = 5.0;
 
     private static final double JOIN_RADIUS = 20.0;
     public static final int RADIUS = 24;
     public static final int FLOOR_Y = 80;
     public static final int SLOT_SPACING = 1024;
-    public static final int FLOOR_START = 15; // ticks apres l'arrivée
+    public static final int FLOOR_START = 15;
 
     private static final List<Fight> FIGHTS = new ArrayList<>();
 
-    // ou renvoyer le joueur, en attachment pour que ca reste apres une deco/mort
     public record ArenaReturn(ResourceKey<Level> dimension, Vec3 pos, float yaw, float pitch) {
         public static final Codec<ArenaReturn> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceKey.codec(Registries.DIMENSION).fieldOf("dimension").forGetter(ArenaReturn::dimension),
@@ -100,7 +99,7 @@ public class EneraArena {
         }
     }
 
-    // false = personne a coté, du coup enera spawn sur le coeur comme avant
+    // false si y'a personne autour, la enera spawn juste sur le coeur
     public static boolean start(ServerLevel level, BlockPos heart) {
         MinecraftServer server = level.getServer();
         if (server.getLevel(ARENA) == null) return false;
@@ -128,22 +127,26 @@ public class EneraArena {
     public static void onServerTick(ServerTickEvent.Post event) {
         if (FIGHTS.isEmpty()) return;
 
-        Iterator<Fight> iterator = FIGHTS.iterator();
-        while (iterator.hasNext()) {
-            Fight fight = iterator.next();
-            if (!tick(event.getServer(), fight)) {
-                cleanup(event.getServer(), fight);
-                iterator.remove();
+        MinecraftServer server = event.getServer();
+        Iterator<Fight> it = FIGHTS.iterator();
+        while (it.hasNext()) {
+            Fight fight = it.next();
+            if (!tick(server, fight)) {
+                cleanup(server, fight);
+                it.remove();
             }
         }
     }
 
-    // false = c'est fini
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        FIGHTS.clear();
+    }
+
     private static boolean tick(MinecraftServer server, Fight fight) {
         ServerLevel arena = server.getLevel(ARENA);
         if (arena == null) return false;
         fight.ticks++;
-        //UnderVoidMod.LOGGER.info("arene {} etape {} tick {}", fight.slot, fight.stage, fight.ticks);
 
         List<ServerPlayer> players = new ArrayList<>();
         for (UUID id : List.copyOf(fight.players)) {
@@ -151,7 +154,6 @@ public class EneraArena {
             Level expected = fight.stage == RIFT ? fight.origin : arena;
             if (player == null || !player.isAlive() || player.level() != expected) {
                 fight.players.remove(id);
-                // parti autrement (tp, portail...), on lui rend l'ecran
                 if (player != null && player.isAlive()) {
                     player.removeData(ModAttachments.ARENA_RETURN);
                     send(player, RETURN, fight.heart);
@@ -165,7 +167,8 @@ public class EneraArena {
         switch (fight.stage) {
             case RIFT -> {
                 Vec3 rift = riftPos(fight.heart);
-                // etincelles blanches (pas de violet)
+                // etincelles blanches, en violet ca rendait pas ouf
+                //fight.origin.sendParticles(ParticleTypes.PORTAL, rift.x, rift.y, rift.z, 3, 0.7, 2.0, 0.7, 0.1);
                 if (fight.ticks > 10 && fight.ticks % 3 == 0) {
                     fight.origin.sendParticles(ParticleTypes.END_ROD, rift.x, rift.y, rift.z, 1, 0.7, 2.0, 0.7, 0.03);
                 }
@@ -179,7 +182,7 @@ public class EneraArena {
                     }
                 }
                 if (fight.ticks >= GRAB_TICK) {
-                    // telekinesie : il tire le joueur vers lui en le soulevant
+                    // telekinesie : il attire le joueur et le souleve
                     for (ServerPlayer player : players) {
                         Vec3 away = new Vec3(player.getX() - rift.x, 0, player.getZ() - rift.z);
                         away = away.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : away.normalize();
@@ -202,7 +205,6 @@ public class EneraArena {
                 }
             }
             case IN_ARENA -> {
-                // le sol pousse, un anneau par tick
                 int ring = fight.ticks - FLOOR_START;
                 if (ring >= 0 && ring <= RADIUS) buildRing(arena, fight.center(), ring, true);
                 if (ring == 0) arena.playSound(null, fight.center().above(), SoundEvents.END_PORTAL_SPAWN, SoundSource.HOSTILE, 0.6f, 1.2f);
@@ -210,7 +212,6 @@ public class EneraArena {
                     Vec3 b = fight.boss.position().add(0, 1.2, 0);
                     arena.sendParticles(ParticleTypes.END_ROD, b.x, b.y, b.z, 1, 1.0, 1.2, 1.0, 0.02);
                 }
-                // personne bouge pendant l'apparition
                 for (int i = 0; i < players.size(); i++) {
                     Vec3 spot = playerSpot(fight, i, players.size());
                     ServerPlayer player = players.get(i);
@@ -219,15 +220,16 @@ public class EneraArena {
                     }
                 }
                 if (fight.ticks >= SPAWN_TICKS) {
-                    if (fight.boss != null) fight.boss.setNoGravity(false); // il descend sur le sol
+                    if (fight.boss != null) fight.boss.setNoGravity(false);
                     setStage(fight, FIGHT, players);
                 }
             }
             case FIGHT -> {
                 if (fight.boss == null || fight.boss.isRemoved() && !fight.boss.isDeadOrDying()) return false;
-                // si il sort du disque (dash, tp) on le remet au milieu sinon il tombe dans le vide
+// si il dash en dehors du disque il tombe dans le vide, donc on le remet au milleu
                 BlockPos c = fight.center();
-                double dx = fight.boss.getX() - (c.getX() + 0.5), dz = fight.boss.getZ() - (c.getZ() + 0.5);
+                double dx = fight.boss.getX() - (c.getX() + 0.5);
+                double dz = fight.boss.getZ() - (c.getZ() + 0.5);
                 if (fight.boss.isAlive() && (fight.boss.getY() < FLOOR_Y - 1 || dx * dx + dz * dz > (RADIUS - 1) * (RADIUS - 1))) {
                     arena.sendParticles(ParticleTypes.LARGE_SMOKE, fight.boss.getX(), fight.boss.getY() + 1, fight.boss.getZ(), 20, 0.4, 0.8, 0.4, 0.02);
                     fight.boss.teleportTo(c.getX() + 0.5, FLOOR_Y + 1, c.getZ() + 0.5);
@@ -242,7 +244,7 @@ public class EneraArena {
             case OUTRO -> {
                 if (fight.ticks == OUTRO_TICKS - FADE_TICKS) {
                     for (ServerPlayer player : players) send(player, OUTRO, fight.heart);
-                }
+                    }
                 if (fight.ticks >= OUTRO_TICKS) {
                     for (ServerPlayer player : players) {
                         sendHome(player);
@@ -264,7 +266,7 @@ public class EneraArena {
         for (int i = 0; i < players.size(); i++) {
             ServerPlayer player = players.get(i);
             Vec3 spot = playerSpot(fight, i, players.size());
-            // une barriere sous les pieds en attendant le sol
+            // barriere sous les pieds le temps que le sol pousse
             arena.setBlock(BlockPos.containing(spot).below(), Blocks.BARRIER.defaultBlockState(), Block.UPDATE_CLIENTS);
             player.stopRiding();
             player.setCamera(player);
@@ -278,7 +280,7 @@ public class EneraArena {
             boss.moveTo(center.getX() + 0.5, FLOOR_Y + 4, center.getZ() - 12 + 0.5, 0f, 0f);
             boss.setYHeadRot(0f);
             boss.setNoGravity(true);
-            fight.boss = boss; // avant addFreshEntity sinon onJoin le vire
+            fight.boss = boss;
             arena.addFreshEntity(boss);
         }
         setStage(fight, IN_ARENA, players);
@@ -292,10 +294,8 @@ public class EneraArena {
 
     private static void cleanup(MinecraftServer server, Fight fight) {
         ServerLevel arena = server.getLevel(ARENA);
-        String boss = fight.boss == null ? "aucun" : fight.boss.isDeadOrDying() ? "mort" : fight.boss.isRemoved() ? "disparu (" + fight.boss.getRemovalReason() + ")" : "vivant";
-        UnderVoidMod.LOGGER.info("arene d'enera finie : etape {}, boss {}, joueurs {}", fight.stage, boss, fight.players.size());
+        //UnderVoidMod.LOGGER.info("fin arene {} etape {} boss {}", fight.slot, fight.stage, fight.boss);
         if (fight.boss != null && fight.boss.isAlive()) fight.boss.discard();
-        // si ca s'est mal fini ceux qui restent rentrent au temple
         for (UUID id : fight.players) {
             ServerPlayer player = server.getPlayerList().getPlayer(id);
             if (player != null) {
@@ -310,23 +310,21 @@ public class EneraArena {
         }
     }
 
-    // sol en barieres, le client dessine le miroir par dessus
+    // le sol c'est que des barrieres, le miroir c'est juste du rendu
     private static void buildRing(ServerLevel arena, BlockPos c, int ring, boolean build) {
-        BlockState floor = Blocks.BARRIER.defaultBlockState();
-        BlockState edge = floor;
-        BlockState air = Blocks.AIR.defaultBlockState();
+        BlockState state = build ? Blocks.BARRIER.defaultBlockState() : Blocks.AIR.defaultBlockState();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int dx = -ring - 1; dx <= ring + 1; dx++) {
             for (int dz = -ring - 1; dz <= ring + 1; dz++) {
                 double d = Math.sqrt(dx * dx + dz * dz);
                 if (d > ring + 0.5 || (ring > 0 && d <= ring - 0.5)) continue;
-                BlockState state = !build ? air : ring >= RADIUS ? edge : floor;
                 arena.setBlock(pos.set(c.getX() + dx, FLOOR_Y, c.getZ() + dz), state, Block.UPDATE_CLIENTS);
             }
         }
     }
 
-    // les vieux mondes ont l'arene avec le biome du miasme (particules violettes), on remet the_void
+    // sur les vieux mondes l'arene a encore le biome du miasme (particules violettes partout) donc on remet the_void
+    // repompé de la commande /fillbiome
     private static void clearBiome(ServerLevel arena, BlockPos c) {
         Holder<Biome> theVoid = arena.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(Biomes.THE_VOID);
         List<ChunkAccess> chunks = new ArrayList<>();
@@ -338,6 +336,7 @@ public class EneraArena {
                 chunk.fillBiomesFromNoise((x, y, z, sampler) -> theVoid, arena.getChunkSource().randomState().sampler());
                 chunk.setUnsaved(true);
                 chunks.add(chunk);
+                //arena.getChunkSource().chunkMap.resendBiomesForChunks(List.of(chunk));
             }
         }
         if (!chunks.isEmpty()) arena.getChunkSource().chunkMap.resendBiomesForChunks(chunks);
@@ -386,9 +385,8 @@ public class EneraArena {
         player.removeData(ModAttachments.ARENA_RETURN);
         ServerLevel level = back == null ? null : player.server.getLevel(back.dimension());
         if (level == null) {
-            // plus de point de retour, on le renvoie a son spawn comme une mort
-            var respawn = player.findRespawnPositionAndUseSpawnBlock(false, net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING);
-            player.changeDimension(respawn);
+            // au pire il retourne a son spawn
+            player.changeDimension(player.findRespawnPositionAndUseSpawnBlock(false, DimensionTransition.DO_NOTHING));
             return;
         }
         player.stopRiding();
@@ -401,20 +399,23 @@ public class EneraArena {
         return player.level().dimension().equals(ARENA) ? player.getExistingDataOrNull(ModAttachments.ARENA_RETURN) : null;
     }
 
-    // les cas chelous (mort, deco, restart...)
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
         Fight fight = fightOf(player);
-        if (fight != null) fight.players.remove(player.getUUID());
-        // mort pendant la faille : juste enlever l'ecran noir
-        if (fight != null && !player.level().dimension().equals(ARENA)) {
+        if (fight == null) {
+            return;
+        }
+        fight.players.remove(player.getUUID());
+        if (!player.level().dimension().equals(ARENA)) {
             player.removeData(ModAttachments.ARENA_RETURN);
             send(player, RETURN, fight.heart);
         }
     }
 
-    // les drops vont au temple sinon ils finissent dans le vide
+    // sinon les drops tombent dans le vide
     @SubscribeEvent
     public static void onDrops(LivingDropsEvent event) {
         if (!(event.getEntity().level() instanceof ServerLevel level) || !level.dimension().equals(ARENA)) return;
@@ -422,7 +423,9 @@ public class EneraArena {
         Vec3 target;
         if (event.getEntity() instanceof ServerPlayer player) {
             ArenaReturn back = returnOf(player);
-            if (back == null || (targetLevel = level.getServer().getLevel(back.dimension())) == null) return;
+            if (back == null) return;
+            targetLevel = level.getServer().getLevel(back.dimension());
+            if (targetLevel == null) return;
             target = back.pos();
         } else if (event.getEntity() instanceof SmokeBossEntity boss) {
             Fight fight = FIGHTS.stream().filter(f -> f.boss == boss).findFirst().orElse(null);
@@ -444,8 +447,9 @@ public class EneraArena {
     @SubscribeEvent
     public static void onExperience(LivingExperienceDropEvent event) {
         if (!(event.getEntity().level() instanceof ServerLevel level) || !level.dimension().equals(ARENA)) return;
-        if (event.getEntity() instanceof ServerPlayer player && returnOf(player) instanceof ArenaReturn back) {
-            ServerLevel targetLevel = level.getServer().getLevel(back.dimension());
+        if (event.getEntity() instanceof ServerPlayer player) {
+            ArenaReturn back = returnOf(player);
+            ServerLevel targetLevel = back == null ? null : level.getServer().getLevel(back.dimension());
             if (targetLevel == null) return;
             ExperienceOrb.award(targetLevel, back.pos(), event.getDroppedExperience());
             event.setDroppedExperience(0);
@@ -459,27 +463,25 @@ public class EneraArena {
         }
     }
 
-    // mort dans l'arene = retour au temple
+    // mort dans l'arene -> retour au temple
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.isEndConquered() || !(event.getEntity() instanceof ServerPlayer player)) return;
+        if (event.isEndConquered() || !(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
         if (player.getExistingDataOrNull(ModAttachments.ARENA_RETURN) != null) {
             sendHome(player);
             send(player, RETURN, player.blockPosition());
         }
     }
 
-    // reco apres le combat ou apres un restart, l'arene existe plus
+    // deco pendant le combat, quand il revient l'arene existe plus
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if (player.level().dimension().equals(ARENA)) {
-            if (fightOf(player) == null) sendHome(player);
-        } else if (fightOf(player) == null) {
-            player.removeData(ModAttachments.ARENA_RETURN);
-        }
+        if (!(event.getEntity() instanceof ServerPlayer player) || fightOf(player) != null) return;
+        if (player.level().dimension().equals(ARENA)) sendHome(player);
+        else player.removeData(ModAttachments.ARENA_RETURN);
     }
-
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         for (Fight fight : FIGHTS) fight.players.remove(event.getEntity().getUUID());
@@ -488,17 +490,19 @@ public class EneraArena {
     // pas de degats pendant la cinematique
     @SubscribeEvent
     public static void onInvulnerability(EntityInvulnerabilityCheckEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
         Fight fight = fightOf(player);
-        if (fight != null && fight.stage != FIGHT) event.setInvulnerable(true);
+        if (fight != null && fight.stage != FIGHT && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            event.setInvulnerable(true);
+        }
     }
 
-    // un enera qui reste d'avant un restart
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof SmokeBossEntity boss)) return;
-        if (!event.getLevel().dimension().equals(ARENA)) return;
-        if (FIGHTS.stream().noneMatch(f -> f.boss == boss)) event.setCanceled(true);
+        if (event.getLevel().dimension().equals(ARENA) && FIGHTS.stream().noneMatch(f -> f.boss == boss)) {
+            event.setCanceled(true);
+        }
     }
 
     @SubscribeEvent
@@ -506,8 +510,4 @@ public class EneraArena {
         if (event.getLevel() instanceof ServerLevel level && level.dimension().equals(ARENA)) event.setCanceled(true);
     }
 
-    @SubscribeEvent
-    public static void onServerStopped(ServerStoppedEvent event) {
-        FIGHTS.clear();
-    }
 }
