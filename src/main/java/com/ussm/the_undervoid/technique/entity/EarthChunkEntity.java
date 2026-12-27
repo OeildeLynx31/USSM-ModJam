@@ -20,7 +20,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.item.FallingBlockEntity;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -44,23 +44,21 @@ public class EarthChunkEntity extends Projectile implements Cuttable, Reflectabl
     // x y z + id du bloc a la suite (en demi blocs)
     private static final EntityDataAccessor<CompoundTag> PARTS = SynchedEntityData.defineId(EarthChunkEntity.class, EntityDataSerializers.COMPOUND_TAG);
     public static final int RISING = 0, FLYING = 1, FALLING = 2;
-    private static final double RISE = 2.3;
+    private static final double RISE = 3.1; // assez pour sortir du trou
 
     public record Part(float x, float y, float z, BlockState state) {
     }
 
     private List<Part> parts = List.of();
     private float size = 0.98f;
-    private float weight = 1f;
+    private float damage = 6f;
 
     private double baseY;
-    private double riseTo;
     private int life;
     private int airTicks;
     private double lerpX, lerpY, lerpZ;
     private int lerpSteps;
     public float spin, spinO, roll, rollO;
-    private static final float SPLASH_DAMAGE = 6f;
 
     public EarthChunkEntity(EntityType<? extends EarthChunkEntity> type, Level level) {
         super(type, level);
@@ -72,14 +70,12 @@ public class EarthChunkEntity extends Projectile implements Cuttable, Reflectabl
         chunk.entityData.set(BLOCK, state);
 
         double cx = 0, cy = 0, cz = 0;
-        int maxY = Integer.MIN_VALUE;
         for (BlockPos p : blocks.keySet()) {
             cx += p.getX() + 0.5;
             cy += p.getY() + 0.5;
             cz += p.getZ() + 0.5;
-            maxY = Math.max(maxY, p.getY());
         }
-        int n = Math.max(1, blocks.size());
+        int n = blocks.size();
         cx /= n;
         cy /= n;
         cz /= n;
@@ -94,15 +90,14 @@ public class EarthChunkEntity extends Projectile implements Cuttable, Reflectabl
         }
         CompoundTag tag = new CompoundTag();
         tag.putIntArray("p", data);
-        float w = 0f;
-        for (BlockState b : blocks.values()) w += blockWeight(b, player.level());
-        chunk.weight = Math.max(0.35f, w);
-        //UnderVoidMod.LOGGER.info("earth chunk {} blocs, poids {}", blocks.size(), chunk.weight);
+        float dmg = 0f;
+        for (BlockState b : blocks.values()) dmg += blockDamage(b);
+        chunk.damage = Math.min(40f, dmg);
+        //UnderVoidMod.LOGGER.info("earth chunk {} blocs, degats {}", blocks.size(), chunk.damage);
         chunk.entityData.set(PARTS, tag);
         chunk.readParts();
 
         chunk.baseY = cy - chunk.size / 2;
-        chunk.riseTo = maxY + 1 + 0.7; // au dessus du trou sinon il touche le sol en partant
         chunk.noPhysics = true;
         Vec3 look = player.getLookAngle();
         chunk.moveTo(cx, chunk.baseY, cz, (float) (Mth.atan2(look.x, look.z) * Mth.RAD_TO_DEG), 0f);
@@ -142,15 +137,14 @@ public class EarthChunkEntity extends Projectile implements Cuttable, Reflectabl
         if (PARTS.equals(key)) readParts();
     }
 
-    private static float blockWeight(BlockState state, Level level) {
-        float hardness = state.getDestroySpeed(level, BlockPos.ZERO);
-        return Mth.clamp(hardness / 1.5f, 0.35f, 3f);
-    }
-
-    // en gros plus c'est lourd plus ca fait mal
+    // degats par bloc : pierre = lourd, terre = moyen, sable = leger
     // TODO a equilibrer, en obsi ca os presque
-    private float damage() {
-        return Math.min(40f, 6f + 2.2f * weight);
+    private static float blockDamage(BlockState state) {
+        if (state.is(Blocks.OBSIDIAN) || state.is(Blocks.CRYING_OBSIDIAN)) return 4f;
+        if (state.is(BlockTags.SAND) || state.is(Blocks.GRAVEL)) return 1f;
+        if (state.is(BlockTags.DIRT)) return 1.5f;
+        if (state.is(BlockTags.MINEABLE_WITH_PICKAXE)) return 2.5f;
+        return 1.5f;
     }
 
     @Override
@@ -218,9 +212,8 @@ public class EarthChunkEntity extends Projectile implements Cuttable, Reflectabl
         int state = getState();
         if (state == RISING) {
             // monte vite puis flotte un peu
-            double up = life >= 5 ? 1.0 : 1.0 - Math.pow(1.0 - life / 5.0, 3);
             double bob = life > 5 ? 0.05 * Math.sin((life - 5) * 0.5) : 0;
-            setPos(getX(), baseY + up * Math.max(RISE, riseTo - baseY) + bob, getZ());
+            setPos(getX(), baseY + Math.min(life, 5) / 5.0 * RISE + bob, getZ());
             if (life > 40) drop();
             return;
         }
@@ -316,12 +309,13 @@ public class EarthChunkEntity extends Projectile implements Cuttable, Reflectabl
         Entity owner = getOwner();
         DamageSource source = damageSources().thrown(this, owner);
         Vec3 dir = getDeltaMovement().normalize();
-        if (target.hurt(source, damage())) {
-            target.knockback(Math.min(3.0, 1.0 + 0.1 * weight), -dir.x, -dir.z);
+        if (target.hurt(source, damage)) {
+            target.knockback(1.5, -dir.x, -dir.z);
             target.hurtMarked = true;
         }
-        for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(1.2 + 0.1 * parts.size()), e -> e != target && canHurt(e))) {
-            e.hurt(source, Math.min(14f, SPLASH_DAMAGE * 0.5f + 0.5f * weight));
+        // ceux a coté prennent un peu
+        for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(1.5), e -> e != target && canHurt(e))) {
+            e.hurt(source, damage / 3);
         }
         level().playSound(null, getX(), getY(), getZ(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1.2f, 0.6f);
         shatter();

@@ -11,7 +11,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Block;
@@ -20,8 +19,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.BlockEvent;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -98,14 +95,12 @@ public class EarthStrike extends Technique {
     public void stop(ServerPlayer player, boolean interrupted) {
         EarthChunkEntity chunk = floating.remove(player.getUUID());
         if (chunk != null && chunk.isAlive()) chunk.drop();
-        if (interrupted && !player.hasDisconnected()) fx(player, 2);
+        if (interrupted) fx(player, 2);
     }
 
     // devant les pieds, sinon une marche, sinon un bloc plus bas
     private static BlockPos findGround(ServerPlayer player) {
-        Vec3 look = player.getLookAngle();
-        Vec3 flat = new Vec3(look.x, 0, look.z);
-        flat = flat.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0, player.getYRot()) : flat.normalize();
+        Vec3 flat = Vec3.directionFromRotation(0, player.getYRot());
         int feet = (int) Math.floor(player.getY() + 0.01);
         for (double dist : new double[]{1.5, 2.2, 1.0}) {
             double x = player.getX() + flat.x * dist;
@@ -141,13 +136,11 @@ public class EarthStrike extends Technique {
     private static boolean canTear(ServerPlayer player, BlockPos pos, boolean under) {
         ServerLevel level = player.serverLevel();
         BlockState state = level.getBlockState(pos);
-        if (state.isAir() || state.hasBlockEntity() || state.is(BlockTags.WITHER_IMMUNE) || state.is(BlockTags.ICE)) return false;
-        if (state.getDestroySpeed(level, pos) < 0 || !state.getFluidState().isEmpty() || !state.isCollisionShapeFullBlock(level, pos)) return false;
+        // pas la bedrock, pas les coffres
+        if (state.isAir() || state.hasBlockEntity() || state.getDestroySpeed(level, pos) < 0 || !state.isCollisionShapeFullBlock(level, pos)) return false;
         // le dessus doit etre libre, sauf pour ceux d'en dessous evidemment
         if (!under && !level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty()) return false;
         if (player.getBoundingBox().move(0, under ? -1.1 : -0.1, 0).intersects(new AABB(pos))) return false;
-        // spawn, mode aventure, claims des autres etc
-        if (!level.mayInteract(player, pos) || !player.mayBuild() || player.blockActionRestricted(level, pos, player.gameMode.getGameModeForPlayer())) return false;
-        return !NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, player)).isCanceled();
+        return player.mayBuild(); // mode aventure
     }
 }

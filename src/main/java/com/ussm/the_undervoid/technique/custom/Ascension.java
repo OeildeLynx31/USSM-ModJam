@@ -7,7 +7,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,7 +20,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.minecraft.tags.DamageTypeTags;
 
@@ -59,11 +57,10 @@ public class Ascension extends Technique {
         ItemStack katana = player.getMainHandItem();
         DamageSource source = player.damageSources().playerAttack(player);
         Vec3 look = player.getLookAngle();
-        Vec3 flat = new Vec3(look.x, 0, look.z);
-        flat = flat.lengthSqr() < 1e-4 ? Vec3.ZERO : flat.normalize();
+        Vec3 flat = new Vec3(look.x, 0, look.z).normalize();
 
         Launch launch = new Launch();
-        for (LivingEntity target : inCone(player, RANGE, 65)) {
+        for (LivingEntity target : inFront(player, RANGE)) {
             if (!canHit(player, target) || !player.hasLineOfSight(target)) continue;
             // sinon tranchant, aura de feu etc marchent pas
             float amount = EnchantmentHelper.modifyDamage(level, katana, target, source, DAMAGE);
@@ -95,7 +92,7 @@ public class Ascension extends Technique {
         if (launch == null || launch.leapAge >= 0 || age > LAST_PRESS) return false;
         LivingEntity top = null;
         for (LivingEntity target : launch.targets) {
-            if (!target.isAlive() || target.level() != player.level() || target.distanceToSqr(player) > 400) continue;
+            if (!target.isAlive()) continue;
             if (top == null || target.getY() > top.getY()) top = target;
         }
 
@@ -103,48 +100,14 @@ public class Ascension extends Technique {
         if (top == null) {
             // personne : on saute quand meme, un peu vers l'avant
             Vec3 look = player.getLookAngle();
-            Vec3 flat = new Vec3(look.x, 0, look.z);
-            flat = flat.lengthSqr() < 1e-4 ? Vec3.ZERO : flat.normalize();
+            Vec3 flat = new Vec3(look.x, 0, look.z).normalize();
             motion = new Vec3(flat.x * 0.45, 1.15, flat.z * 0.45);
         } else {
-            // jusqu'ou il va encore monter
-            double peak = top.getY();
-            double velY = top.getDeltaMovement().y;
-            double gravity = Math.max(0.01, top.getGravity());
-            for (int i = 0; i < 40 && velY > 0; i++) {
-                peak += velY;
-                velY = (velY - gravity) * 0.98;
-            }
-            double height = Mth.clamp(peak - player.getY() - 0.3, 1.5, 14);
-
-            // on essaie des vitesses jusqu'a en trouver une qui monte assez, c'est bourrin mais ca marche
-            double g = Math.max(0.04, player.getGravity());
-            double vy = 0.4;
-            int ticks = 0;
-            for (; vy < 3; vy += 0.02) {
-                double y = 0, v = vy;
-                ticks = 0;
-                while (v > 0) {
-                    y += v;
-                    v = (v - g) * 0.98;
-                    ticks++;
-                }
-                if (y >= height) break;
-            }
-            //System.out.println("envol vy " + vy + " ticks " + ticks + " h " + height);
-            //TODO bug si y a un plafond
-
+            // on saute avec la meme force que les mobs, comme ca on arrive a peu pres a leur hauteur
             Vec3 to = new Vec3(top.getX() - player.getX(), 0, top.getZ() - player.getZ());
-            double dist = to.length();
-            motion = new Vec3(0, vy, 0);
-            // suite geometrique avec le 0.91 du frottement en l'air, et on s'arrete un peu avant la cible
-            if (dist > 0.9) {
-                double speed = (dist - 0.9) * 0.09 / (1 - Math.pow(0.91, ticks));
-                if(player.onGround()) speed *= 1.3; // au sol ca freine plus
-                speed = Math.min(speed, 1.2);
-                Vec3 dir = to.scale(1 / dist);
-                motion = new Vec3(dir.x * speed, vy, dir.z * speed);
-            }
+            double speed = Math.min(1.2, Math.max(0, to.length() - 1) * 0.13);
+            to = to.normalize();
+            motion = new Vec3(to.x * speed, LAUNCH, to.z * speed);
         }
 
         player.setDeltaMovement(motion);
@@ -166,7 +129,7 @@ public class Ascension extends Technique {
     public void tick(ServerPlayer player, int age) {
         Launch launch = LAUNCHES.get(player.getUUID());
         if (launch == null) return;
-        launch.targets.removeIf(target -> !target.isAlive() || target.level() != player.level());
+        launch.targets.removeIf(target -> !target.isAlive());
         if (launch.leapAge < 0 || age - launch.leapAge > HANG) return;
 
         // on les bloque en l'air le temps qu'on arrive
@@ -204,9 +167,5 @@ public class Ascension extends Technique {
                 && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             event.setInvulnerable(true);
         }
-    }
-    @SubscribeEvent
-    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        LEAPS.remove(event.getEntity().getUUID());
     }
 }

@@ -128,7 +128,7 @@ public class TechniqueClient {
     private static void renderHud(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
-        if (player == null || mc.options.hideGui || player.isSpectator()) return;
+        if (player == null || mc.options.hideGui) return;
         TechniqueData data = player.getData(ModAttachments.TECHNIQUES);
         if (data.learned().isEmpty()) return;
         // pas de katana = pas de barre
@@ -154,7 +154,7 @@ public class TechniqueClient {
             Technique technique = Techniques.get(id);
             if (technique == null) continue;
             g.blit(icon(id), x + 3, y + 3, 0, 0, 16, 16, 16, 16);
-            long left = data.slotReadyAt(i) - now;
+            long left = data.readyAt(id) - now;
             if (left > 0) {
                 // le gris qui descend, comme les ender pearls
                 float f = Math.min(1f, (float) left / technique.cooldown());

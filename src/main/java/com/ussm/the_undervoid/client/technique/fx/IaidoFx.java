@@ -25,7 +25,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -109,15 +108,13 @@ public class IaidoFx implements TechniqueFx {
         if (age < DRAW) drawn = 0f;
         else if (age < DRAW + 1.5f) drawn = smooth((age - DRAW) / 1.5f);
         else drawn = 1f - smooth(Mth.clamp((age - (CUT - 5)) / 5f, 0f, 1f));
-        boolean left = player.getMainArm() == HumanoidArm.LEFT;
-        float m = left ? -1f : 1f;
         float tremble = age > 10f && age < DRAW ? 0.025f * Mth.sin(age * 3.1f) : 0f; // la main tremble un peut avant
 
-        VoidSlashFx.pose(left ? model.leftArm : model.rightArm, weight, Mth.lerp(drawn, 0.45f, 0.35f), Mth.PI * m, (Mth.lerp(drawn, -0.73f, 1.5f) + tremble) * m);
-        VoidSlashFx.pose(left ? model.rightArm : model.leftArm, weight, Mth.lerp(drawn, -0.3f, 0.55f), 0f, Mth.lerp(drawn, 0.12f, -0.1f) * m);
-        VoidSlashFx.pose(model.body, weight, Mth.lerp(drawn, 0.28f, 0.12f), Mth.lerp(drawn, -0.2f, 0.35f) * m, 0f);
-        VoidSlashFx.pose(left ? model.leftLeg : model.rightLeg, weight, Mth.lerp(drawn, -0.45f, -0.6f), 0f, 0.06f * m);
-        VoidSlashFx.pose(left ? model.rightLeg : model.leftLeg, weight, Mth.lerp(drawn, 0.35f, 0.55f), 0f, -0.06f * m);
+        VoidSlashFx.pose(model.rightArm, weight, Mth.lerp(drawn, 0.45f, 0.35f), Mth.PI, Mth.lerp(drawn, -0.73f, 1.5f) + tremble);
+        VoidSlashFx.pose(model.leftArm, weight, Mth.lerp(drawn, -0.3f, 0.55f), 0f, Mth.lerp(drawn, 0.12f, -0.1f));
+        VoidSlashFx.pose(model.body, weight, Mth.lerp(drawn, 0.28f, 0.12f), Mth.lerp(drawn, -0.2f, 0.35f), 0f);
+        VoidSlashFx.pose(model.rightLeg, weight, Mth.lerp(drawn, -0.45f, -0.6f), 0f, 0.06f);
+        VoidSlashFx.pose(model.leftLeg, weight, Mth.lerp(drawn, 0.35f, 0.55f), 0f, -0.06f);
         return true;
     }
 

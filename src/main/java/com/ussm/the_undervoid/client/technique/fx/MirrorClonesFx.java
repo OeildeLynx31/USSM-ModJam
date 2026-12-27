@@ -129,7 +129,7 @@ public class MirrorClonesFx implements TechniqueFx {
             ACTIVE.clear();
             lastLevel = mc.level;
         }
-        if (mc.level == null || ACTIVE.isEmpty() || mc.isPaused()) return;
+        if (mc.level == null || ACTIVE.isEmpty()) return;
 
         Iterator<Map.Entry<Integer, Clones>> it = ACTIVE.entrySet().iterator();
         while (it.hasNext()) {

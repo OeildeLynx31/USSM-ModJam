@@ -19,13 +19,13 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -205,9 +205,7 @@ public class EneraArena {
                 }
             }
             case IN_ARENA -> {
-                int ring = fight.ticks - FLOOR_START;
-                if (ring >= 0 && ring <= RADIUS) buildRing(arena, fight.center(), ring, true);
-                if (ring == 0) arena.playSound(null, fight.center().above(), SoundEvents.END_PORTAL_SPAWN, SoundSource.HOSTILE, 0.6f, 1.2f);
+                if (fight.ticks == FLOOR_START) arena.playSound(null, fight.center().above(), SoundEvents.END_PORTAL_SPAWN, SoundSource.HOSTILE, 0.6f, 1.2f);
                 if (fight.boss != null && fight.ticks > 20 && fight.ticks < SPAWN_TICKS - 10 && fight.ticks % 4 == 0) {
                     Vec3 b = fight.boss.position().add(0, 1.2, 0);
                     arena.sendParticles(ParticleTypes.END_ROD, b.x, b.y, b.z, 1, 1.0, 1.2, 1.0, 0.02);
@@ -262,12 +260,15 @@ public class EneraArena {
         BlockPos center = fight.center();
         forceChunks(arena, center, true);
         clearBiome(arena, center);
+        // le sol c'est que des barrieres (structure enera_arena), le miroir c'est juste du rendu
+        arena.getStructureManager().get(ResourceLocation.fromNamespaceAndPath(UnderVoidMod.MODID, "enera_arena")).ifPresent(floor -> {
+            BlockPos corner = center.offset(-RADIUS, 0, -RADIUS);
+            floor.placeInWorld(arena, corner, corner, new StructurePlaceSettings(), arena.random, Block.UPDATE_CLIENTS);
+        });
 
         for (int i = 0; i < players.size(); i++) {
             ServerPlayer player = players.get(i);
             Vec3 spot = playerSpot(fight, i, players.size());
-            // barriere sous les pieds le temps que le sol pousse
-            arena.setBlock(BlockPos.containing(spot).below(), Blocks.BARRIER.defaultBlockState(), Block.UPDATE_CLIENTS);
             player.stopRiding();
             player.setCamera(player);
             player.teleportTo(arena, spot.x, spot.y, spot.z, 180f, 0f);
@@ -304,23 +305,8 @@ public class EneraArena {
                 send(player, RETURN, fight.heart);
             }
         }
-        if (arena != null && fight.stage != RIFT) {
-            for (int r = 0; r <= RADIUS; r++) buildRing(arena, fight.center(), r, false);
-            forceChunks(arena, fight.center(), false);
-        }
-    }
-
-    // le sol c'est que des barrieres, le miroir c'est juste du rendu
-    private static void buildRing(ServerLevel arena, BlockPos c, int ring, boolean build) {
-        BlockState state = build ? Blocks.BARRIER.defaultBlockState() : Blocks.AIR.defaultBlockState();
-        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int dx = -ring - 1; dx <= ring + 1; dx++) {
-            for (int dz = -ring - 1; dz <= ring + 1; dz++) {
-                double d = Math.sqrt(dx * dx + dz * dz);
-                if (d > ring + 0.5 || (ring > 0 && d <= ring - 0.5)) continue;
-                arena.setBlock(pos.set(c.getX() + dx, FLOOR_Y, c.getZ() + dz), state, Block.UPDATE_CLIENTS);
-            }
-        }
+        // on laisse le sol, il resservira au prochain combat
+        if (arena != null && fight.stage != RIFT) forceChunks(arena, fight.center(), false);
     }
 
     // sur les vieux mondes l'arene a encore le biome du miasme (particules violettes partout) donc on remet the_void
@@ -419,27 +405,26 @@ public class EneraArena {
     @SubscribeEvent
     public static void onDrops(LivingDropsEvent event) {
         if (!(event.getEntity().level() instanceof ServerLevel level) || !level.dimension().equals(ARENA)) return;
-        ServerLevel targetLevel;
-        Vec3 target;
-        if (event.getEntity() instanceof ServerPlayer player) {
-            ArenaReturn back = returnOf(player);
-            if (back == null) return;
-            targetLevel = level.getServer().getLevel(back.dimension());
-            if (targetLevel == null) return;
-            target = back.pos();
-        } else if (event.getEntity() instanceof SmokeBossEntity boss) {
-            Fight fight = FIGHTS.stream().filter(f -> f.boss == boss).findFirst().orElse(null);
-            if (fight == null) return;
-            targetLevel = fight.origin;
-            target = Vec3.atCenterOf(fight.heart).add(0, 1, 0);
-        } else {
+        // le butin d'enera va direct dans l'inventaire de celui qui la tue
+        if (event.getEntity() instanceof SmokeBossEntity && event.getSource().getEntity() instanceof ServerPlayer killer) {
+            for (ItemEntity drop : event.getDrops()) {
+                ItemStack stack = drop.getItem().copy();
+                if (!killer.getInventory().add(stack)) killer.drop(stack, false);
+            }
+            event.setCanceled(true);
             return;
         }
-        targetLevel.getChunkAt(BlockPos.containing(target));
+        // un joueur mort, ses affaires vont la ou il etait avant l'arene
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        ArenaReturn back = returnOf(player);
+        ServerLevel home = back == null ? null : level.getServer().getLevel(back.dimension());
+        if (home == null) return;
+        Vec3 pos = back.pos();
+        home.getChunkAt(BlockPos.containing(pos));
         for (ItemEntity drop : event.getDrops()) {
-            ItemEntity copy = new ItemEntity(targetLevel, target.x, target.y, target.z, drop.getItem().copy());
+            ItemEntity copy = new ItemEntity(home, pos.x, pos.y, pos.z, drop.getItem().copy());
             copy.setDefaultPickUpDelay();
-            targetLevel.addFreshEntity(copy);
+            home.addFreshEntity(copy);
         }
         event.setCanceled(true);
     }
@@ -447,19 +432,15 @@ public class EneraArena {
     @SubscribeEvent
     public static void onExperience(LivingExperienceDropEvent event) {
         if (!(event.getEntity().level() instanceof ServerLevel level) || !level.dimension().equals(ARENA)) return;
-        if (event.getEntity() instanceof ServerPlayer player) {
-            ArenaReturn back = returnOf(player);
-            ServerLevel targetLevel = back == null ? null : level.getServer().getLevel(back.dimension());
-            if (targetLevel == null) return;
-            ExperienceOrb.award(targetLevel, back.pos(), event.getDroppedExperience());
+        if (event.getEntity() instanceof SmokeBossEntity && event.getAttackingPlayer() != null) {
+            event.getAttackingPlayer().giveExperiencePoints(event.getDroppedExperience());
             event.setDroppedExperience(0);
-        } else if (event.getEntity() instanceof SmokeBossEntity boss) {
-            for (Fight fight : FIGHTS) {
-                if (fight.boss == boss) {
-                    ExperienceOrb.award(fight.origin, Vec3.atCenterOf(fight.heart).add(0, 1, 0), event.getDroppedExperience());
-                    event.setDroppedExperience(0);
-                }
-            }
+        } else if (event.getEntity() instanceof ServerPlayer player) {
+            ArenaReturn back = returnOf(player);
+            ServerLevel home = back == null ? null : level.getServer().getLevel(back.dimension());
+            if (home == null) return;
+            ExperienceOrb.award(home, back.pos(), event.getDroppedExperience());
+            event.setDroppedExperience(0);
         }
     }
 

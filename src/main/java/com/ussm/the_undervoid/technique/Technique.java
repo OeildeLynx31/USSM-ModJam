@@ -60,20 +60,17 @@ public abstract class Technique {
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, new TechniquePayloads.Fx(player.getId(), id, stage));
     }
 
-    // tout ce qui est vivant devant le joueur, angle en degrés
-    protected static List<LivingEntity> inCone(ServerPlayer player, double range, double angle) {
-        Vec3 eye = player.getEyePosition();
-        Vec3 look = player.getLookAngle();
-        double cos = Math.cos(Math.toRadians(angle));
-        AABB box = player.getBoundingBox().inflate(range);
-        return player.level().getEntitiesOfClass(LivingEntity.class, box, entity -> {
-            if (entity == player || !entity.isAlive() || entity.isSpectator()) return false;
+    // une boite devant le joueur, de la taille de la portée
+    protected static AABB front(ServerPlayer player, double range) {
+        return player.getBoundingBox().move(player.getLookAngle().scale(range / 2)).inflate(range / 2, 1, range / 2);
+    }
 
-            Vec3 toEntity = entity.getBoundingBox().getCenter().subtract(eye);
-            double dist = toEntity.length();
-            if (dist > range + entity.getBbWidth() / 2) return false;
-            // mob carrément dans notre hitbox = touché quand meme
-            return dist < 0.5 || toEntity.normalize().dot(look) >= cos;
-        });
+    protected static List<LivingEntity> inFront(ServerPlayer player, double range) {
+        return player.level().getEntitiesOfClass(LivingEntity.class, front(player, range));
+    }
+
+    // devant = du coté ou il regarde
+    public static boolean facing(ServerPlayer player, Vec3 pos) {
+        return pos.subtract(player.getEyePosition()).dot(player.getLookAngle()) > 0;
     }
 }

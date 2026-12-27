@@ -287,6 +287,7 @@
   "screen.the_undervoid.techniques": "Techniques de katana",
   "screen.the_undervoid.techniques.help": "Clic droit sur une case : la vider",
   "screen.the_undervoid.techniques.unknown": "Technique inconnue : trouve son parchemin",
+  "screen.the_undervoid.techniques.locked": "Bloquée pendant les recharges",
   "screen.the_undervoid.techniques.cooldown": "Recharge : %s s",
   "message.the_undervoid.technique_known": "Tu connais déjà %s",
   "message.the_undervoid.technique_learned": "Technique apprise : %s (touche K pour la barre)",

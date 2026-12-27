@@ -18,7 +18,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import com.ussm.the_undervoid.entity.custom.SmokeBossEntity;
 import net.minecraft.world.item.ItemStack;
@@ -51,7 +50,7 @@ public class TechniqueEvents {
             technique.pressAgain(player, (int) (now - active.start()));
             return;
         }
-        if (data.slotReadyAt(slot) > now) return;
+        if (data.readyAt(id) > now) return;
         if (player.hasData(ModAttachments.KATANA_WINDUP)) return; // pas pendant la charge du dash
 
         // Une seule à la fois
@@ -66,6 +65,7 @@ public class TechniqueEvents {
     public static void equip(ServerPlayer player, int slot, String id) {
         if (slot < 0 || slot >= TechniqueData.SLOTS) return;
         TechniqueData data = player.getData(ModAttachments.TECHNIQUES);
+        if (data.locked(player.level().getGameTime())) return;
         if (!id.isEmpty() && (!data.knows(id) || Techniques.get(id) == null)) return;
         player.setData(ModAttachments.TECHNIQUES, data.equip(slot, id));
     }
@@ -100,16 +100,6 @@ public class TechniqueEvents {
 
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) stop(player, true);
-    }
-
-    @SubscribeEvent
-    public static void onChangeDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) stop(player, true);
-    }
-
-    @SubscribeEvent
-    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) stop(player, true);
     }
 

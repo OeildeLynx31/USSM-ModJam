@@ -34,7 +34,6 @@ import java.util.UUID;
 @EventBusSubscriber(modid = UnderVoidMod.MODID)
 public class BladeFan extends Technique {
     private static final double RANGE = 3.2;
-    private static final double FRONT = 75;
     private final Map<UUID, Long> lastClang = new HashMap<>(); // sinon une rafale ca spam 20 sons d'un coup
 
     public BladeFan() {
@@ -59,12 +58,9 @@ public class BladeFan extends Technique {
                     0.3f, 1.6f + player.getRandom().nextFloat() * 0.3f);
         }
 
-        Vec3 eye = player.getEyePosition();
-        for (Entity e : player.level().getEntities(player, player.getBoundingBox().inflate(RANGE + 1), e -> canReflect(player, e))) {
-            Vec3 to = e.getBoundingBox().getCenter().subtract(eye);
-            // il faut qu'il soit devant et qu'il vienne vers nous
-            if (to.length() > RANGE || !BladeStorm.inFront(player, e.getBoundingBox().getCenter(), FRONT)) continue;
-            if (e.getDeltaMovement().dot(to) >= 0) continue;
+        for (Entity e : player.level().getEntities(player, front(player, RANGE), e -> canReflect(player, e))) {
+            // il faut qu'il vienne vers nous
+            if (e.getDeltaMovement().dot(e.position().subtract(player.position())) >= 0) continue;
             reflect(player, e);
         }
     }
@@ -73,7 +69,7 @@ public class BladeFan extends Technique {
     public void stop(ServerPlayer player, boolean interrupted) {
         BladeStorm.slow(player, 0);
         lastClang.remove(player.getUUID());
-        if (!player.hasDisconnected()) fx(player, 1);
+        fx(player, 1);
     }
 
     private static boolean canReflect(ServerPlayer player, Entity e) {
@@ -128,7 +124,7 @@ public class BladeFan extends Technique {
         if (projectile.level().isClientSide() || !(event.getRayTraceResult() instanceof EntityHitResult hit)) return;
         if (!(hit.getEntity() instanceof ServerPlayer player) || !TechniqueEvents.isActive(player, Techniques.BLADE_FAN)) return;
         if (projectile.getOwner() == player || !(projectile instanceof Reflectable || BladeStorm.isVanillaProjectile(projectile))) return;
-        if (!BladeStorm.inFront(player, projectile.position().subtract(projectile.getDeltaMovement()), FRONT)) return;
+        if (!facing(player, projectile.position().subtract(projectile.getDeltaMovement()))) return;
         get().reflect(player, projectile);
         event.setCanceled(true);
     }
@@ -143,18 +139,14 @@ public class BladeFan extends Technique {
         if (direct == null || direct == player) return;
 
         if (direct instanceof Projectile projectile) {
-            if (!BladeStorm.inFront(player, projectile.position().subtract(projectile.getDeltaMovement()), FRONT)) return;
+            if (!facing(player, projectile.position().subtract(projectile.getDeltaMovement()))) return;
             event.setCanceled(true);
             if (projectile instanceof Reflectable && projectile.getOwner() != player) get().reflect(player, projectile);
             else get().clang(player, projectile.getBoundingBox().getCenter(), true);
             return;
         }
         if (direct != source.getEntity() || !(direct instanceof LivingEntity attacker)) return;
-        Vec3 to = attacker.position().subtract(player.position());
-        Vec3 look = player.getLookAngle();
-        Vec3 flat = new Vec3(look.x, 0, look.z);
-        if (to.horizontalDistanceSqr() > 0.01 && flat.lengthSqr() > 1.0E-4
-                && new Vec3(to.x, 0, to.z).normalize().dot(flat.normalize()) < Math.cos(Math.toRadians(80))) return;
+        if (!facing(player, attacker.getBoundingBox().getCenter())) return;
 
         event.setCanceled(true);
         attacker.knockback(0.5, player.getX() - attacker.getX(), player.getZ() - attacker.getZ());

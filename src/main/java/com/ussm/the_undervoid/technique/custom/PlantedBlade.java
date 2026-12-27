@@ -12,7 +12,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -96,12 +95,8 @@ public class PlantedBlade extends Technique {
             if (!entity.isAlive()) continue;
             entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), player);
 
-            // Pousse vers l'extérieur, moins fort au bord
-            Vec3 dir = dist < 0.1 ? Vec3.directionFromRotation(0, player.getYRot()) : new Vec3(dx / dist, 0, dz / dist);
-            double resist = Math.max(0.2, 1 - entity.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
-            double push = (1.1 - 0.5 * dist / RADIUS) * resist;
-            entity.setDeltaMovement(dir.x * push, 0.35 * resist, dir.z * push);
-            entity.hasImpulse = true;
+            // Pousse vers l'extérieur
+            entity.knockback(1.0, -dx, -dz);
             entity.hurtMarked = true;
         }
         if (age >= IMPACT + SPREAD) WAVES.remove(player.getUUID());

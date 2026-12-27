@@ -67,12 +67,10 @@ public class BladeFanFx implements TechniqueFx {
     @Override
     public boolean animate(PlayerModel<?> model, Player player, float age) {
         if (!FANS.containsKey(player.getId())) return false;
-        boolean right = player.getMainArm() == HumanoidArm.RIGHT;
-        float side = right ? 1f : -1f;
         float w = Mth.clamp(age / 2f, 0f, 1f) * (1f - Mth.clamp((age - DURATION) / 2f, 0f, 1f));
         // bras tendu la ou on regarde, l'autre en garde
-        BladeStormFx.pose(right ? model.rightArm : model.leftArm, w, -Mth.HALF_PI + model.head.xRot, model.head.yRot - side * 0.15f, 0f);
-        BladeStormFx.pose(right ? model.leftArm : model.rightArm, w, -0.9f + model.head.xRot * 0.5f, model.head.yRot + side * 0.45f, side * 0.1f);
+        BladeStormFx.pose(model.rightArm, w, -Mth.HALF_PI + model.head.xRot, model.head.yRot - 0.15f, 0f);
+        BladeStormFx.pose(model.leftArm, w, -0.9f + model.head.xRot * 0.5f, model.head.yRot + 0.45f, 0.1f);
         return true;
     }
 
@@ -116,8 +114,6 @@ public class BladeFanFx implements TechniqueFx {
 
         float pt = event.getPartialTick();
         PlayerModel<AbstractClientPlayer> model = event.getRenderer().getModel();
-        HumanoidArm arm = player.getMainArm();
-        float side = arm == HumanoidArm.RIGHT ? 1f : -1f;
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
         // sinon le katana est pas sur la main
@@ -127,10 +123,10 @@ public class BladeFanFx implements TechniqueFx {
         pose.scale(-1f, -1f, 1f);
         pose.scale(0.9375f, 0.9375f, 0.9375f);
         pose.translate(0f, -1.501f, 0f);
-        model.translateToHand(arm, pose);
-        pose.translate(-side / 16f, 10.5f / 16f, 0f);
+        model.translateToHand(HumanoidArm.RIGHT, pose);
+        pose.translate(-1f / 16f, 10.5f / 16f, 0f);
         pose.mulPose(Axis.XP.rotationDegrees(90f));
-        drawFan(pose, event.getMultiBufferSource(), age(player, pt), flash(player, pt), side, 1.2f, event.getPackedLight(), katana, player);
+        drawFan(pose, event.getMultiBufferSource(), age(player, pt), flash(player, pt), 1.2f, event.getPackedLight(), katana, player);
         pose.popPose();
     }
 
@@ -142,15 +138,14 @@ public class BladeFanFx implements TechniqueFx {
         if (age < 0 || !KatanaItem.isKatana(event.getItemStack())) return;
         event.setCanceled(true);
 
-        float side = player.getMainArm() == HumanoidArm.RIGHT ? 1f : -1f;
         float grow = grow(age);
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
         float shake = 0.006f * grow;
-        pose.translate(0.34f * side + shake * Mth.sin(age * 2.7f), -0.62f + 0.22f * grow + shake * Mth.sin(age * 3.3f), -0.95f);
+        pose.translate(0.34f + shake * Mth.sin(age * 2.7f), -0.62f + 0.22f * grow + shake * Mth.sin(age * 3.3f), -0.95f);
         pose.mulPose(Axis.XP.rotationDegrees(-8f));
-        pose.mulPose(Axis.YP.rotationDegrees(-10f * side));
-        drawFan(pose, event.getMultiBufferSource(), age, flash(player, event.getPartialTick()), side, 0.62f, event.getPackedLight(), event.getItemStack(), player);
+        pose.mulPose(Axis.YP.rotationDegrees(-10f));
+        drawFan(pose, event.getMultiBufferSource(), age, flash(player, event.getPartialTick()), 0.62f, event.getPackedLight(), event.getItemStack(), player);
         pose.popPose();
     }
 
@@ -158,14 +153,14 @@ public class BladeFanFx implements TechniqueFx {
         return Mth.clamp(age / 3f, 0f, 1f) * (1f - Mth.clamp((age - DURATION + 3f) / 3f, 0f, 1f));
     }
 
-    private static void drawFan(PoseStack pose, MultiBufferSource buffers, float age, float flash, float side, float size,
+    private static void drawFan(PoseStack pose, MultiBufferSource buffers, float age, float flash, float size,
                                 int light, ItemStack katana, Player player) {
         if (age < 0) return;
         float grow = grow(age);
         pose.pushPose();
         // ca accelere au debut
-        float spin = (age < 4f ? age * age / 8f : age - 2f) * SPIN * side;
-        glow(pose.last().pose(), buffers.getBuffer(RenderType.dragonRays()), BLADE * size, grow, flash, side, spin * Mth.DEG_TO_RAD, age);
+        float spin = (age < 4f ? age * age / 8f : age - 2f) * SPIN;
+        glow(pose.last().pose(), buffers.getBuffer(RenderType.dragonRays()), BLADE * size, grow, flash, spin * Mth.DEG_TO_RAD, age);
         pose.mulPose(Axis.ZP.rotationDegrees(spin));
         pose.scale(size, size, size);
         pose.translate(-GRIP_X, -GRIP_Y, -GRIP_Z);
@@ -174,7 +169,7 @@ public class BladeFanFx implements TechniqueFx {
         pose.popPose();
     }
 
-    private static void glow(Matrix4f m, VertexConsumer c, float radius, float grow, float flash, float side, float spin, float age) {
+    private static void glow(Matrix4f m, VertexConsumer c, float radius, float grow, float flash, float spin, float age) {
         if (grow <= 0.01f) return;
         float rad = radius * (0.35f + 0.65f * grow);
         float fill = (0.08f + 0.3f * flash) * grow;
@@ -196,7 +191,7 @@ public class BladeFanFx implements TechniqueFx {
             int steps = 10;
             for (int i = 0; i < steps; i++) {
                 float t0 = (float) i / steps, t1 = (float) (i + 1) / steps;
-                float a0 = start - side * 1.1f * t0, a1 = start - side * 1.1f * t1;
+                float a0 = start - 1.1f * t0, a1 = start - 1.1f * t1;
                 float al0 = 0.45f * grow * (1f - t0), al1 = 0.45f * grow * (1f - t1);
                 BladeStormFx.quad(c, m, point(a0, r - 0.02f * radius), al0, point(a0, r + 0.02f * radius), al0,
                         point(a1, r + 0.02f * radius), al1, point(a1, r - 0.02f * radius), al1, 0.8f, 0.93f, 1f);
@@ -204,7 +199,7 @@ public class BladeFanFx implements TechniqueFx {
         }
 
         for (int k = 1; k <= 5; k++) {
-            float a = BLADE_ANGLE + spin - side * k * 0.32f;
+            float a = BLADE_ANGLE + spin - k * 0.32f;
             float alpha = 0.5f * grow * (1f - k / 6f);
             Vec3 dir = point(a, 1f), across = point(a + Mth.HALF_PI, 1f);
             Vec3 base = dir.scale(rad * 0.12f), tip = dir.scale(rad * 0.98f);
@@ -217,7 +212,7 @@ public class BladeFanFx implements TechniqueFx {
         int trail = 12;
         float spread = 1.9f;
         for (int i = 0; i < trail; i++) {
-            float a0 = BLADE_ANGLE + spin - side * spread * i / trail, a1 = BLADE_ANGLE + spin - side * spread * (i + 1) / trail;
+            float a0 = BLADE_ANGLE + spin - spread * i / trail, a1 = BLADE_ANGLE + spin - spread * (i + 1) / trail;
             float al0 = 0.55f * grow * (1f - (float) i / trail), al1 = 0.55f * grow * (1f - (float) (i + 1) / trail);
             BladeStormFx.tri(c, m, Vec3.ZERO, 0f, point(a0, rad), al0, point(a1, rad), al1, 0.75f, 0.92f, 1f);
         }

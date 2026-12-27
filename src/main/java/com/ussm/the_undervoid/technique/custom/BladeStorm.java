@@ -40,7 +40,6 @@ public class BladeStorm extends Technique {
     private static final float HIT_DAMAGE = 3f;
     private static final float FINAL_DAMAGE = 12f;
     private static final int FINAL = 26;
-    private static final double CUT_ANGLE = 75; // un peu plus large que les coups
 
     public BladeStorm() {
         super("blade_storm", 160, 30);
@@ -67,7 +66,7 @@ public class BladeStorm extends Technique {
     @Override
     public void stop(ServerPlayer player, boolean interrupted) {
         slow(player, 0);
-        if (interrupted && !player.hasDisconnected()) fx(player, 3);
+        if (interrupted) fx(player, 3);
     }
 
     private void slash(ServerPlayer player) {
@@ -79,7 +78,7 @@ public class BladeStorm extends Technique {
 
         boolean touched = false;
         DamageSource source = player.damageSources().playerAttack(player);
-        for (LivingEntity target : inCone(player, RANGE, 60)) {
+        for (LivingEntity target : inFront(player, RANGE)) {
             if (!canHit(player, target) || !player.hasLineOfSight(target)) continue;
             Vec3 motion = target.getDeltaMovement();
             // sinon les coups d'apres comptent pas
@@ -109,7 +108,7 @@ public class BladeStorm extends Technique {
         ItemStack katana = player.getMainHandItem();
         DamageSource source = player.damageSources().playerAttack(player);
         Vec3 look = player.getLookAngle();
-        for (LivingEntity target : inCone(player, RANGE + 0.5, 80)) {
+        for (LivingEntity target : inFront(player, RANGE + 0.5)) {
             if (!canHit(player, target) || !player.hasLineOfSight(target)) continue;
             target.invulnerableTime = 0;
             float amount = EnchantmentHelper.modifyDamage(level, katana, target, source, FINAL_DAMAGE);
@@ -122,14 +121,9 @@ public class BladeStorm extends Technique {
     }
 
     private void cutProjectiles(ServerPlayer player) {
-        Vec3 eye = player.getEyePosition();
-        Vec3 look = player.getLookAngle();
-        double cos = Math.cos(Math.toRadians(CUT_ANGLE));
-        for (Entity e : player.level().getEntities(player, player.getBoundingBox().inflate(RANGE + 0.5), e -> canCut(player, e))) {
-            Vec3 to = e.getBoundingBox().getCenter().subtract(eye);
-            double dist = to.length();
-            if (dist > RANGE + 0.5 || (dist > 0.6 && to.normalize().dot(look) < cos)) continue;
-            if (dist > 0.6 && e.getDeltaMovement().dot(to.normalize()) > 0.5) continue;
+        for (Entity e : player.level().getEntities(player, front(player, RANGE + 0.5), e -> canCut(player, e))) {
+            // ceux qui s'en vont on s'en fiche
+            if (e.getDeltaMovement().dot(e.position().subtract(player.position())) > 0) continue;
             cut(player, e);
         }
     }
@@ -163,7 +157,7 @@ public class BladeStorm extends Technique {
         Projectile projectile = event.getProjectile();
         if (projectile.level().isClientSide || !(event.getRayTraceResult() instanceof EntityHitResult hit)) return;
         if (!(hit.getEntity() instanceof ServerPlayer player) || !TechniqueEvents.isActive(player, Techniques.BLADE_STORM)) return;
-        if (!canCut(player, projectile) || !inFront(player, projectile.position(), CUT_ANGLE)) return;
+        if (!canCut(player, projectile) || !facing(player, projectile.position().subtract(projectile.getDeltaMovement()))) return;
         cut(player, projectile);
         event.setCanceled(true);
     }
@@ -173,12 +167,6 @@ public class BladeStorm extends Technique {
         if (speed == null) return;
         speed.removeModifier(SLOW);
         if (amount != 0) speed.addTransientModifier(new AttributeModifier(SLOW, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-    }
-
-    static boolean inFront(ServerPlayer player, Vec3 pos, double angle) {
-        Vec3 to = pos.subtract(player.getEyePosition());
-        if (to.lengthSqr() < 0.36) return true;
-        return to.normalize().dot(player.getLookAngle()) >= Math.cos(Math.toRadians(angle));
     }
 
     static boolean isVanillaProjectile(Entity e) {

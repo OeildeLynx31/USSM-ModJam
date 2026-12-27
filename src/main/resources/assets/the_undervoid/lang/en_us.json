@@ -287,6 +287,7 @@
   "screen.the_undervoid.techniques": "Katana techniques",
   "screen.the_undervoid.techniques.help": "Right-click a slot to clear it",
   "screen.the_undervoid.techniques.unknown": "Unknown technique: find its scroll",
+  "screen.the_undervoid.techniques.locked": "Locked while recharging",
   "screen.the_undervoid.techniques.cooldown": "Cooldown: %s s",
   "message.the_undervoid.technique_known": "You already know %s",
   "message.the_undervoid.technique_learned": "Technique learned: %s (press K for the bar)",

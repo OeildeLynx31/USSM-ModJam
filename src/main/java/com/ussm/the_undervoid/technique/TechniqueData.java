@@ -11,16 +11,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public record TechniqueData(List<String> learned, List<String> slots, Map<String, Long> readyAt, List<Long> slotReady) {
+public record TechniqueData(List<String> learned, List<String> slots, Map<String, Long> readyAt) {
     public static final int SLOTS = 4;
-    public static final TechniqueData EMPTY = new TechniqueData(List.of(), List.of("", "", "", ""), Map.of(), List.of(0L, 0L, 0L, 0L));
+    public static final TechniqueData EMPTY = new TechniqueData(List.of(), List.of("", "", "", ""), Map.of());
 
     public static final Codec<TechniqueData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.listOf().fieldOf("learned").forGetter(TechniqueData::learned),
             Codec.STRING.listOf().fieldOf("slots").forGetter(TechniqueData::slots),
-            Codec.unboundedMap(Codec.STRING, Codec.LONG).fieldOf("ready_at").forGetter(TechniqueData::readyAt),
-            // optional pour nos vieux mondes de test
-            Codec.LONG.listOf().optionalFieldOf("slot_ready", List.of(0L, 0L, 0L, 0L)).forGetter(TechniqueData::slotReady)
+            Codec.unboundedMap(Codec.STRING, Codec.LONG).fieldOf("ready_at").forGetter(TechniqueData::readyAt)
     ).apply(instance, TechniqueData::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, TechniqueData> STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistries(CODEC);
 
@@ -36,16 +34,19 @@ public record TechniqueData(List<String> learned, List<String> slots, Map<String
         return readyAt.getOrDefault(id, 0L);
     }
 
-    public long slotReadyAt(int slot) {
-        long own = slot < slotReady.size() ? slotReady.get(slot) : 0L;
-        return Math.max(own, readyAt(slot(slot)));
+    // tant qu'un truc de la barre recharge on peut pas la changer (sinon on enchaine tout en changeant)
+    public boolean locked(long now) {
+        for (String id : slots) {
+            if (readyAt(id) > now) return true;
+        }
+        return false;
     }
 
     public TechniqueData learn(String id) {
         if (knows(id)) return this;
         List<String> newLearned = new ArrayList<>(learned);
         newLearned.add(id);
-        TechniqueData data = new TechniqueData(List.copyOf(newLearned), slots, readyAt, slotReady);
+        TechniqueData data = new TechniqueData(List.copyOf(newLearned), slots, readyAt);
         // si y'a une case vide on la met direct dedans
         for (int i = 0; i < SLOTS; i++) {
             if (data.slot(i).isEmpty() && !slots.contains(id)) {
@@ -63,18 +64,12 @@ public record TechniqueData(List<String> learned, List<String> slots, Map<String
             if (!id.isEmpty() && newSlots.get(i).equals(id)) newSlots.set(i, "");
         }
         newSlots.set(slot, id);
-        return new TechniqueData(learned, List.copyOf(newSlots), readyAt, slotReady);
+        return new TechniqueData(learned, List.copyOf(newSlots), readyAt);
     }
 
-    // le cooldown va sur la technique ET sur la case ou elle etait
     public TechniqueData cooldown(String id, long until) {
         Map<String, Long> ready = new HashMap<>(readyAt);
         ready.put(id, until);
-        List<Long> slotsReady = new ArrayList<>(slotReady);
-        while (slotsReady.size() < SLOTS) slotsReady.add(0L);
-        for (int i = 0; i < SLOTS; i++) {
-            if (slot(i).equals(id)) slotsReady.set(i, until);
-        }
-        return new TechniqueData(learned, slots, Map.copyOf(ready), List.copyOf(slotsReady));
+        return new TechniqueData(learned, slots, Map.copyOf(ready));
     }
 }

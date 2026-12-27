@@ -15,7 +15,6 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -105,27 +104,17 @@ public class PlantedBladeFx implements TechniqueFx {
     public boolean animate(PlayerModel<?> model, Player player, float age) {
         float w = Mth.clamp(age / 3f, 0f, 1f) * (1f - Mth.clamp((age - 16f) / 5f, 0f, 1f));
         if (w <= 0f) return false;
-        ModelPart katanaArm = model.rightArm, hand = model.leftArm;
-        ModelPart backLeg = model.rightLeg, frontLeg = model.leftLeg;
-        float s = 1f;
-        if (player.getMainArm() == HumanoidArm.LEFT) { // les gauchers
-            katanaArm = model.leftArm;
-            hand = model.rightArm;
-            backLeg = model.leftLeg;
-            frontLeg = model.rightLeg;
-            s = -1f;
-        }
 
         // bras du katana retourne pour que la lame pointe en bas, l'autre main sur la poignée
         float lift = Mth.clamp((age - 3f) / 4f, 0f, 1f);
         lift = lift * lift * (3f - 2f * lift);
         float slam = Mth.clamp((age - 7f) / (PlantedBlade.IMPACT - 7f), 0f, 1f);
         slam = 1f - (1f - slam) * (1f - slam) * (1f - slam);
-        rotate(katanaArm, w, Mth.lerp(slam, -1.0f + 0.15f * lift, -1.65f), s * 0.42f, s * Mth.PI);
-        rotate(hand, w, Mth.lerp(slam, -2.1f - 0.15f * lift, -1.55f), s * 0.47f, 0f);
+        rotate(model.rightArm, w, Mth.lerp(slam, -1.0f + 0.15f * lift, -1.65f), 0.42f, Mth.PI);
+        rotate(model.leftArm, w, Mth.lerp(slam, -2.1f - 0.15f * lift, -1.55f), 0.47f, 0f);
         // une jambe derriere une devant, et on regarde le sol
-        rotate(backLeg, w, slam * 0.55f, 0f, s * 0.05f);
-        rotate(frontLeg, w, -slam * 0.6f, 0f, -s * 0.05f);
+        rotate(model.rightLeg, w, slam * 0.55f, 0f, 0.05f);
+        rotate(model.leftLeg, w, -slam * 0.6f, 0f, -0.05f);
         model.head.xRot += w * Mth.lerp(slam, -0.15f, 0.5f);
         return true;
     }

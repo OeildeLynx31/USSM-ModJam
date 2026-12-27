@@ -31,7 +31,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
@@ -121,12 +120,11 @@ public class VeilFx implements TechniqueFx {
             closeChain();
             return;
         }
-        if (mc.isPaused()) return;
 
         lastFade = fade;
         Long end = mc.player.getExistingDataOrNull(ModAttachments.VEIL);
         float target = 0f;
-        if (end != null && !mc.player.isSpectator()) {
+        if (end != null) {
             // la derniere seconde ca s'eclairci un peu, pour prevenir que ca va finir
             long left = end - mc.level.getGameTime();
             target = left < 20 ? 0.55f + 0.45f * Math.max(0, left) / 20f : 1f;
@@ -298,17 +296,9 @@ public class VeilFx implements TechniqueFx {
     public static void onRenderPlayer(RenderPlayerEvent.Pre event) {
         Minecraft mc = Minecraft.getInstance();
         Player player = event.getEntity();
-        if (player != mc.player && mc.player != null && !mc.player.isSpectator() && veiled(player)) {
+        if (player != mc.player && mc.player != null && veiled(player)) {
             event.setCanceled(true);
         }
-    }
-
-    @SubscribeEvent
-    public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
-        fade = 0f;
-        lastFade = 0f;
-        WISPS.clear();
-        closeChain();
     }
 
     private static void closeChain() {

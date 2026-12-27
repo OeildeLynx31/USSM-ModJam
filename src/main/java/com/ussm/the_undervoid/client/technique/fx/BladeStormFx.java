@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -63,22 +62,19 @@ public class BladeStormFx implements TechniqueFx {
     @Override
     public boolean animate(PlayerModel<?> model, Player player, float age) {
         if (STOPPED.contains(player.getId())) return false;
-        float side = player.getMainArm() == HumanoidArm.RIGHT ? 1f : -1f;
-        ModelPart arm = side > 0 ? model.rightArm : model.leftArm;
-        ModelPart other = side > 0 ? model.leftArm : model.rightArm;
         if (age < 25f) {
             // les bras partent dans tous les sens trop vite
             float w = Mth.clamp(age / 2f, 0f, 1f);
-            pose(arm, w, -1.7f + 0.9f * Mth.sin(age * 2.7f), side * (-0.3f + 0.8f * Mth.sin(age * 1.9f + 1f)), side * 0.6f * Mth.cos(age * 3.3f));
-            pose(other, w, -1.1f + 0.3f * Mth.sin(age * 2.1f), side * 0.5f, 0f);
-            model.body.yRot = side * 0.22f * Mth.sin(age * 1.3f) * w;
+            pose(model.rightArm, w, -1.7f + 0.9f * Mth.sin(age * 2.7f), -0.3f + 0.8f * Mth.sin(age * 1.9f + 1f), 0.6f * Mth.cos(age * 3.3f));
+            pose(model.leftArm, w, -1.1f + 0.3f * Mth.sin(age * 2.1f), 0.5f, 0f);
+            model.body.yRot = 0.22f * Mth.sin(age * 1.3f) * w;
         } else {
             // grande coupe de la fin
             float t = Mth.clamp((age - 25f) / 3f, 0f, 1f);
             float w = 1f - Mth.clamp((age - 28f) / 3f, 0f, 1f);
-            pose(arm, w, -1.45f, side * Mth.lerp(t, 0.9f, -1.1f), 0f);
-            pose(other, w, -0.5f, 0f, side * 0.4f);
-            model.body.yRot = side * Mth.lerp(t, 0.35f, -0.45f) * w;
+            pose(model.rightArm, w, -1.45f, Mth.lerp(t, 0.9f, -1.1f), 0f);
+            pose(model.leftArm, w, -0.5f, 0f, 0.4f);
+            model.body.yRot = Mth.lerp(t, 0.35f, -0.45f) * w;
         }
         return true;
     }

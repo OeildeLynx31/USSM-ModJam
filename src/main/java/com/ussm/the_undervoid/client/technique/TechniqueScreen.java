@@ -31,6 +31,10 @@ public class TechniqueScreen extends Screen {
         return minecraft.player == null ? TechniqueData.EMPTY : minecraft.player.getData(ModAttachments.TECHNIQUES);
     }
 
+    private boolean locked() {
+        return minecraft.player != null && data().locked(minecraft.player.level().getGameTime());
+    }
+
     private int left() {
         return (width - W) / 2;
     }
@@ -102,7 +106,8 @@ public class TechniqueScreen extends Screen {
             }
         }
 
-        g.drawString(font, Component.translatable("screen.the_undervoid.techniques.help"), x0 + 8, y0 + H - 14, 0x606060, false);
+        if (locked()) g.drawString(font, Component.translatable("screen.the_undervoid.techniques.locked"), x0 + 8, y0 + H - 14, 0xA03030, false);
+        else g.drawString(font, Component.translatable("screen.the_undervoid.techniques.help"), x0 + 8, y0 + H - 14, 0x606060, false);
 
         // celle qu'on tient suit la souris comme un item
         if (!carried.isEmpty()) {
@@ -156,6 +161,7 @@ public class TechniqueScreen extends Screen {
         }
         for (int i = 0; i < TechniqueData.SLOTS; i++) {
             if (in(mouseX, mouseY, barX(), barY(i))) {
+                if (locked()) return true;
                 // clic droit = vider la case
                 if (button == 1) {
                     PacketDistributor.sendToServer(new TechniquePayloads.Equip(i, ""));

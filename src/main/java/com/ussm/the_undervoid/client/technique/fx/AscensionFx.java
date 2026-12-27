@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -69,9 +68,8 @@ public class AscensionFx implements TechniqueFx {
             float yaw = player.getYRot() * Mth.DEG_TO_RAD;
             Vec3 forward = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
             Vec3 right = new Vec3(-Mth.cos(yaw), 0, -Mth.sin(yaw));
-            float side = player.getMainArm() == HumanoidArm.RIGHT ? 1f : -1f;
             // l'arc est penché, ca part d'en bas a gauche et ca finit en haut à droite
-            Vec3 up = new Vec3(0, Mth.cos(TILT), 0).add(right.scale(side * Mth.sin(TILT)));
+            Vec3 up = new Vec3(0, Mth.cos(TILT), 0).add(right.scale(Mth.sin(TILT)));
             SLASHES.add(new Slash(player.position().add(0, 1.05, 0).add(forward.scale(0.35)), forward, up, now));
             if (self) kick = now;
         } else if (stage == 1) {
@@ -93,23 +91,17 @@ public class AscensionFx implements TechniqueFx {
 
     @Override
     public boolean animate(PlayerModel<?> model, Player player, float age) {
-        boolean right = player.getMainArm() == HumanoidArm.RIGHT;
-        float s = right ? 1f : -1f;
-        ModelPart arm = right ? model.rightArm : model.leftArm;
-        ModelPart other = right ? model.leftArm : model.rightArm;
-        ModelPart leg1 = right ? model.rightLeg : model.leftLeg;
-        ModelPart leg2 = right ? model.leftLeg : model.rightLeg;
         boolean changed = false;
 
         // coup montant : la lame part d'en bas devant et finit au dessus de la tete
         float w = Mth.clamp(age / 1.5f, 0f, 1f) * (1f - Mth.clamp((age - 8f) / 5f, 0f, 1f));
         if (w > 0f) {
             float swing = smooth(Mth.clamp((age - 1f) / 2.5f, 0f, 1f));
-            set(arm, w, Mth.lerp(swing, 0.2f, -2.9f), s * Mth.lerp(swing, -0.45f, 0.25f), 0f);
-            set(other, w, 0.35f, 0f, -s * 0.35f);
-            model.body.yRot = Mth.lerp(w, model.body.yRot, s * Mth.lerp(swing, 0.25f, -0.15f));
-            set(leg1, w, 0.3f, 0f, s * 0.05f);
-            set(leg2, w, -0.35f, 0f, -s * 0.05f);
+            set(model.rightArm, w, Mth.lerp(swing, 0.2f, -2.9f), Mth.lerp(swing, -0.45f, 0.25f), 0f);
+            set(model.leftArm, w, 0.35f, 0f, -0.35f);
+            model.body.yRot = Mth.lerp(w, model.body.yRot, Mth.lerp(swing, 0.25f, -0.15f));
+            set(model.rightLeg, w, 0.3f, 0f, 0.05f);
+            set(model.leftLeg, w, -0.35f, 0f, -0.05f);
             model.head.xRot += w * Mth.lerp(swing, 0.15f, -0.35f);
             changed = true;
         }
@@ -120,11 +112,11 @@ public class AscensionFx implements TechniqueFx {
             float since = age - (jump - start);
             float wj = Mth.clamp(since / 2f, 0f, 1f) * (1f - Mth.clamp((since - 12f) / 6f, 0f, 1f));
             if (wj > 0f) {
-                set(arm, wj, -2.3f, s * 0.1f, s * 0.1f);
-                set(other, wj, 0.7f, 0f, -s * 0.5f);
+                set(model.rightArm, wj, -2.3f, 0.1f, 0.1f);
+                set(model.leftArm, wj, 0.7f, 0f, -0.5f);
                 model.body.yRot = Mth.lerp(wj, model.body.yRot, 0f);
-                set(leg1, wj, -0.9f, 0f, s * 0.05f);
-                set(leg2, wj, 0.4f, 0f, -s * 0.05f);
+                set(model.rightLeg, wj, -0.9f, 0f, 0.05f);
+                set(model.leftLeg, wj, 0.4f, 0f, -0.05f);
                 model.head.xRot += wj * -0.3f;
                 changed = true;
             }
